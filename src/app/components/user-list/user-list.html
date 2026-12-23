@@ -1,0 +1,61 @@
+<p-table [value]="users" [tableStyle]="{ 'min-width': '65rem' }" styleClass="p-datatable-striped">
+  <ng-template #header>
+    <tr>
+      <th>Name</th>
+      <th>Username</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>City</th>
+      <th>Company</th>
+      <th>Actions</th>
+    </tr>
+  </ng-template>
+  <ng-template #body let-user>
+    <tr>
+      <td>{{ user.name }}</td>
+      <td>@{{ user.username }}</td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.phone }}</td>
+      <td>{{ user.address.city }}</td>
+      <td>{{ user.company.name }}</td>
+      <td>
+        <div class="table-actions">
+          <p-button icon="pi pi-eye" severity="secondary" [rounded]="true" [text]="true" (onClick)="onView(user)" />
+          <p-button icon="pi pi-pencil" severity="info" [rounded]="true" [text]="true" (onClick)="onEdit(user.id)" />
+          <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [text]="true" (onClick)="onDelete(user.id)" />
+        </div>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
+
+@if (selectedUser) {
+  <p-dialog 
+    [header]="selectedUser.name + ' - Full Details'" 
+    [(visible)]="showDetails" 
+    [modal]="true" 
+    [style]="{ width: '32rem' }" 
+    [dismissableMask]="true">
+    <div class="dialog-details">
+      <p><strong>ID:</strong> {{ selectedUser.id }}</p>
+      <p><strong>Username:</strong> @{{ selectedUser.username }}</p>
+      <p><strong>Email:</strong> {{ selectedUser.email }}</p>
+      <p><strong>Phone:</strong> {{ selectedUser.phone }}</p>
+      <p><strong>Website:</strong> {{ selectedUser.website }}</p>
+      <hr />
+      <h4>Address</h4>
+      <p><strong>Street:</strong> {{ selectedUser.address.street }}</p>
+      <p><strong>Suite:</strong> {{ selectedUser.address.suite }}</p>
+      <p><strong>City:</strong> {{ selectedUser.address.city }}</p>
+      <p><strong>Zipcode:</strong> {{ selectedUser.address.zipcode }}</p>
+      <hr />
+      <h4>Company</h4>
+      <p><strong>Name:</strong> {{ selectedUser.company.name }}</p>
+      <p><strong>Catch Phrase:</strong> {{ selectedUser.company.catchPhrase }}</p>
+      <p><strong>Business:</strong> {{ selectedUser.company.bs }}</p>
+    </div>
+    <ng-template #footer>
+      <p-button label="Close" icon="pi pi-times" severity="secondary" (onClick)="showDetails = false" />
+    </ng-template>
+  </p-dialog>
+}

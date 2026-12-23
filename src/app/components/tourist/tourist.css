@@ -1,0 +1,145 @@
+.explorer-container {
+  padding: 24px;
+}
+
+.page-heading {
+  margin-bottom: 24px;
+}
+
+.page-heading h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.page-heading p {
+  color: #64748b;
+}
+
+.controls-row {
+  margin-bottom: 30px;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.state-heading {
+  margin-bottom: 20px;
+}
+
+.state-heading h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.state-heading p {
+  color: #64748b;
+}
+
+.tourist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.tourist-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  transition: 0.25s ease;
+  cursor: pointer;
+}
+
+.tourist-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.selected-card {
+  border: 2px solid #087f5b;
+}
+
+.card-banner {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 18px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.card-header h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.city-badge {
+  color: #087f5b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.description {
+  color: #64748b;
+  font-size: 14px;
+  margin: 15px 0;
+  line-height: 1.6;
+}
+
+.meta-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.explore-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 11px;
+  background: #087f5b;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.explore-btn:hover {
+  background: #066b4d;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #64748b;
+}
+
+.empty-state i {
+  font-size: 40px;
+  color: #087f5b;
+}
+
+@media (max-width: 600px) {
+  .explorer-container {
+    padding: 14px;
+  }
+
+  .tourist-grid {
+    grid-template-columns: 1fr;
+  }
+}

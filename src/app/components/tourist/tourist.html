@@ -1,0 +1,201 @@
+<div class="explorer-container">
+
+  <div class="page-heading">
+    <h2>Explore Tourist Destinations</h2>
+    <p>Discover beautiful destinations around the world.</p>
+  </div>
+
+  <!-- Country / State / Tourist Place Selection -->
+
+  <div class="controls-row">
+
+    <p-cascadeselect
+      [options]="countries()"
+      (onChange)="onDestinationSelect($event)"
+      optionLabel="title"
+      optionGroupLabel="name"
+      [optionGroupChildren]="['states', 'touristPlaces']"
+      [style]="{ minWidth: '22rem' }"
+      placeholder="Select Country → State → Destination"
+      [showClear]="true"
+      (onClear)="clearSelection()"
+    >
+
+      <ng-template pTemplate="option" let-option>
+
+        <div class="option-item">
+
+          <i
+            *ngIf="option.states"
+            class="pi pi-globe text-primary">
+          </i>
+
+          <i
+            *ngIf="option.touristPlaces"
+            class="pi pi-map text-orange-500">
+          </i>
+
+          <i
+            *ngIf="option.title"
+            class="pi pi-map-marker text-green-600">
+          </i>
+
+          <span>{{ option.title || option.name }}</span>
+
+        </div>
+
+      </ng-template>
+
+    </p-cascadeselect>
+
+  </div>
+
+
+  <!-- Selected State Information -->
+
+ <!-- State Information -->
+<div *ngIf="selectedState() as state">
+
+  <h2>{{ state.stateName }}</h2>
+
+  <p>
+    {{ touristPlaces().length }} Tourist Destinations
+  </p>
+
+</div>
+
+
+<!-- Tourist Cards -->
+<div class="tourist-grid">
+
+  <div
+    *ngFor="let place of touristPlaces()"
+    class="tourist-card"
+    [class.selected-card]="selectedPlace()?.id === place.id"
+    (click)="selectPlace(place)"
+  >
+
+    <img
+      [src]="place.imageUrl"
+      [alt]="place.title"
+      class="card-banner"
+    />
+
+    <div class="card-body">
+
+      <span class="city-badge">{{ place.city }}</span>
+
+      <h3>{{ place.title }}</h3>
+
+      <p>{{ place.shortDescription }}</p>
+
+      <p-tag
+        [value]="place.category"
+        severity="info"
+      />
+
+      <div class="meta-grid">
+
+        <p>⭐ {{ place.rating }} ({{ place.reviewsCount }})</p>
+
+        <p>
+          Entry Fee:
+          {{ place.entryFee === 0 ? 'Free' : place.entryFee }}
+        </p>
+
+        <p>Best Time: {{ place.bestTimeToVisit }}</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+  <!-- Tourist Destination Cards -->
+
+  <!-- <div class="tourist-grid">
+
+    <div
+      *ngFor="let place of touristPlaces()"
+      class="tourist-card"
+      [class.selected-card]="selectedPlace()?.id === place.id"
+      (click)="selectedPlace.set(place)"
+    >
+
+      <img
+        [src]="place.imageUrl"
+        [alt]="place.title"
+        class="card-banner"
+      />
+
+      <div class="card-body">
+
+        <div class="card-header">
+
+          <div>
+            <span class="city-badge">{{ place.city }}</span>
+            <h3>{{ place.title }}</h3>
+          </div>
+
+          <p-tag
+            [value]="place.category"
+            severity="info">
+          </p-tag>
+
+        </div>
+
+        <p class="description">
+          {{ place.shortDescription }}
+        </p>
+
+        <div class="meta-grid">
+
+          <div>
+            <strong>Rating:</strong>
+            ⭐ {{ place.rating }}
+            ({{ place.reviewsCount | number }})
+          </div>
+
+          <div>
+            <strong>Entry Fee:</strong>
+            {{ place.entryFee === 0 ? 'Free' : place.entryFee }}
+          </div>
+
+          <div>
+            <strong>Best Time:</strong>
+            {{ place.bestTimeToVisit }}
+          </div>
+
+        </div>
+
+        <button
+          class="explore-btn"
+          type="button"
+          (click)="selectedPlace.set(place); $event.stopPropagation()"
+        >
+          Explore Destination
+          <i class="pi pi-arrow-right"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div> -->
+
+  <!-- Empty State -->
+
+  <div
+    *ngIf="!selectedState()"
+    class="empty-state">
+
+    <i class="pi pi-map"></i>
+    <h3>Select a Country and State</h3>
+    <p>Choose a destination from the dropdown to explore tourist places.</p>
+
+  </div>
+
+</div>

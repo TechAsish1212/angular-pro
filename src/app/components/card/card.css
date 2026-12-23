@@ -1,0 +1,222 @@
+/* .user-card {
+  height: 100%;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.user-avatar {
+  width: 55px;
+  height: 55px;
+  min-width: 55px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #2563eb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.user-info h2 {
+  font-size: 18px;
+  margin: 0 0 5px;
+  color: #1256e1;
+}
+
+.user-info span {
+  font-size: 13px;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.detail i {
+  color: #2563eb;
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+} */
+
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* Main card */
+:host ::ng-deep .user-card {
+  height: 100%;
+  border: 1px solid var(--p-primary-color);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--p-card-background);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Card hover */
+:host ::ng-deep .user-card:hover {
+  border-color: var(--p-primary-color);
+
+  box-shadow:
+    0 5px 20px
+    color-mix(
+      in srgb,
+      var(--p-primary-color) 20%,
+      transparent
+    );
+
+  transform: translateY(-3px);
+}
+
+/* Header */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+/* Avatar */
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: var(--p-primary-color);
+  color: white;
+
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* User name */
+.user-info {
+  min-width: 0;
+}
+
+.user-info h2 {
+  margin: 0 0 5px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.user-info span {
+  color: var(--text-color-secondary);
+  font-size: 13px;
+}
+
+/* User details */
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px 0;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--text-color);
+  font-size: 14px;
+
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail i {
+  min-width: 18px;
+  font-size: 16px;
+  color: var(--p-primary-color);
+}
+
+/* Footer buttons */
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Dialog */
+.dialog-details {
+  color: var(--text-color);
+}
+
+.dialog-section {
+  padding: 8px 0 14px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.dialog-section:last-child {
+  border-bottom: none;
+}
+
+.dialog-section h4 {
+  margin: 8px 0 12px;
+  color: var(--p-primary-color);
+  font-size: 16px;
+}
+
+.dialog-section p {
+  margin: 9px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.dialog-section strong {
+  color: var(--text-color);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+
+  .card-actions {
+    justify-content: flex-start;
+  }
+
+  .user-info h2 {
+    font-size: 16px;
+  }
+
+  .detail {
+    font-size: 13px;
+  }
+
+}

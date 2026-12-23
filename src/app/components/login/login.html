@@ -1,0 +1,118 @@
+<div class="login-container">
+
+    <p-card header="Welcome Back" subheader="Login to Your Account" styleClass="login-card">
+
+        <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+            <div class="field">
+
+                <label>Username</label>
+
+                <input pInputText type="text" placeholder="Enter username" formControlName="username" class="w-full" />
+
+                @if (
+                loginForm.controls.username.invalid &&
+                loginForm.controls.username.touched
+                ) {
+                <small class="error">
+                    Username is required
+                </small>
+                }
+
+            </div>
+
+            <div class="field">
+
+                <label>Password</label>
+
+                <input pInputText formControlName="password" placeholder="Enter password" styleClass="w-full"
+                    inputStyleClass="w-full" />
+
+                @if (
+                loginForm.controls.password.invalid &&
+                loginForm.controls.password.touched
+                ) {
+                <small class="error">
+                    Password is required
+                </small>
+                }
+
+            </div>
+
+            @if (errorMsg()) {
+            <p class="error">
+                {{ errorMsg() }}
+            </p>
+            }
+
+            <div class="login-actions">
+
+                <p-button label="Login" icon="pi pi-sign-in" type="submit" />
+
+            </div>
+
+        </form>
+
+    </p-card>
+
+</div>
+
+
+<!-- <div class="login-container">
+  <p-card styleClass="login-card">
+    <ng-template pTemplate="header">
+      <div class="login-header">
+        <h2>Welcome Back</h2>
+        <p>Log in to your account to continue</p>
+      </div>
+    </ng-template>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          pInputText
+          type="text"
+          placeholder="Enter your username"
+          formControlName="username"
+          class="w-full"
+        />
+        @if (loginForm.controls.username.invalid && loginForm.controls.username.touched) {
+          <small class="error">Username is required</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          pInputText
+          type="password"
+          placeholder="Enter your password"
+          formControlName="password"
+          class="w-full"
+        />
+        @if (loginForm.controls.password.invalid && loginForm.controls.password.touched) {
+          <small class="error">Password is required</small>
+        }
+      </div>
+
+      @if (errorMsg()) {
+        <div class="server-error">
+          <i class="pi pi-exclamation-circle"></i>
+          <span>{{ errorMsg() }}</span>
+        </div>
+      }
+
+      <div class="login-actions">
+        <p-button
+          label="Login"
+          icon="pi pi-sign-in"
+          type="submit"
+          styleClass="w-full"
+        />
+      </div>
+    </form>
+  </p-card>
+</div> -->

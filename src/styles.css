@@ -1,0 +1,123 @@
+/* You can add global styles to this file, and also import other style files */
+@import "primeicons/primeicons.css";
+
+
+
+:root {
+  color-scheme: light;
+
+  --app-bg: #CFCFCF;
+  --app-card: #ffffff;
+  --app-navbar: #ffffff;
+
+  --app-text: #1e293b;
+  --app-muted: #64748b;
+
+  --app-border: #e2e8f0;
+  --app-input-bg: #ffffff;
+
+  --app-primary: #6366f1;
+  --app-hover: #eef2ff;
+
+  --app-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+
+
+html.app-dark {
+  color-scheme: dark;
+
+  --app-bg: #0f172a;
+  --app-card: #1e293b;
+  --app-navbar: #1e293b;
+
+  --app-text: #f1f5f9;
+  --app-muted: #94a3b8;
+
+  --app-border: #334155;
+  --app-input-bg: #0f172a;
+
+  --app-primary: #818cf8;
+  --app-hover: #334155;
+
+  --app-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+
+
+.p-card {
+  background: var(--app-card);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+}
+
+
+.p-menubar {
+  background: var(--app-navbar);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+
+
+.p-inputtext,
+.p-password-input {
+  background: var(--app-input-bg);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+
+
+.p-dialog {
+  background: var(--app-card);
+  color: var(--app-text);
+}
+
+.p-dialog-header,
+.p-dialog-content,
+.p-dialog-footer {
+  background: var(--app-card);
+  color: var(--app-text);
+}
+
+
+
+h1, h2, h3, h4, p, label, span {
+  color: inherit;
+}
+
+
+
+.text-muted {
+  color: var(--app-muted);
+}
+
+
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--app-border);
+}
+
+
+
+.p-card:hover {
+  transition: 0.3s ease;
+}

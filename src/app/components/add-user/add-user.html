@@ -1,0 +1,101 @@
+<form
+  [formGroup]="userForm"
+  (ngSubmit)="submit()">
+
+  <h3>Personal Information</h3>
+
+  <div class="form-grid">
+
+    <div class="field">
+      <label>Name</label>
+      <input pInputText formControlName="name" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label>Username</label>
+      <input pInputText formControlName="username" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <input pInputText formControlName="email" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label>Phone</label>
+      <input pInputText formControlName="phone" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label>Website</label>
+      <input pInputText formControlName="website" class="w-full" />
+    </div>
+
+  </div>
+
+  <h3>Address Information</h3>
+
+  <div class="form-grid">
+
+    <div class="field">
+      <label>Street</label>
+      <input pInputText formControlName="street" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label>Suite</label>
+      <input pInputText formControlName="suite" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label>City</label>
+      <input pInputText formControlName="city" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label>Zipcode</label>
+      <input pInputText formControlName="zipcode" class="w-full" />
+    </div>
+
+  </div>
+
+  <h3>Company Information</h3>
+
+  <div class="form-grid">
+
+    <div class="field">
+      <label>Company Name</label>
+      <input pInputText formControlName="companyName" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label>Catch Phrase</label>
+      <input pInputText formControlName="catchPhrase" class="w-full" />
+    </div>
+
+    <div class="field">
+      <label>Business</label>
+      <input pInputText formControlName="bs" class="w-full" />
+    </div>
+
+  </div>
+
+  <div class="form-actions">
+
+    <p-button
+      label="Cancel"
+      severity="secondary"
+      [outlined]="true"
+      type="button"
+      (onClick)="cancel.emit()"
+    />
+
+    <p-button
+      label="Add User"
+      icon="pi pi-plus"
+      type="submit"
+    />
+
+  </div>
+
+</form>

@@ -1,0 +1,126 @@
+@if (user) {
+
+  <p-card styleClass="user-card">
+
+    <!-- Card Header -->
+    <div class="card-header">
+
+      <div class="user-avatar">
+        {{ user.name.charAt(0).toUpperCase() }}
+      </div>
+
+      <div class="user-info">
+        <h2>{{ user.name }}</h2>
+        <span>&#64;{{ user.username }}</span>
+      </div>
+
+    </div>
+
+    <div class="user-details">
+
+      <div class="detail">
+        <i class="pi pi-envelope"></i>
+        <span>{{ user.email }}</span>
+      </div>
+
+      <div class="detail">
+        <i class="pi pi-phone"></i>
+        <span>{{ user.phone }}</span>
+      </div>
+
+      <div class="detail">
+        <i class="pi pi-globe"></i>
+        <span>{{ user.website }}</span>
+      </div>
+
+      <div class="detail">
+        <i class="pi pi-map-marker"></i>
+        <span>
+          {{ user.address.street }},
+          {{ user.address.city }}
+        </span>
+      </div>
+
+      <div class="detail">
+        <i class="pi pi-building"></i>
+        <span>{{ user.company.name }}</span>
+      </div>
+
+    </div>
+
+    <ng-template #footer>
+
+      <div class="card-actions">
+
+        <p-button
+          label="View"
+          icon="pi pi-eye"
+          severity="secondary"
+          (onClick)="onView()"
+        />
+
+        <p-button
+          label="Edit"
+          icon="pi pi-pencil"
+          severity="info"
+          (onClick)="onEdit()"
+        />
+
+        <p-button
+          label="Delete"
+          icon="pi pi-trash"
+          severity="danger"
+          (onClick)="onDelete()"
+        />
+
+      </div>
+
+    </ng-template>
+
+  </p-card>
+
+
+  <p-dialog
+    [header]="user.name + ' - Full Details'"
+    [(visible)]="showDetails"
+    [modal]="true"
+    [style]="{ width: '32rem', maxWidth: '95vw' }"
+    [dismissableMask]="true"
+    [draggable]="false"
+    [resizable]="false"
+  >
+
+    <div class="dialog-details">
+
+      <div class="dialog-section">
+        <h4>Personal Information</h4>
+
+        <p><strong>ID:</strong> {{ user.id }}</p>
+        <p><strong>Username:</strong> &#64;{{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Phone:</strong> {{ user.phone }}</p>
+        <p><strong>Website:</strong> {{ user.website }}</p>
+      </div>
+
+      <div class="dialog-section">
+        <h4>Address</h4>
+
+        <p><strong>Street:</strong> {{ user.address.street }}</p>
+        <p><strong>Suite:</strong> {{ user.address.suite }}</p>
+        <p><strong>City:</strong> {{ user.address.city }}</p>
+        <p><strong>Zipcode:</strong> {{ user.address.zipcode }}</p>
+      </div>
+
+      <div class="dialog-section">
+        <h4>Company</h4>
+
+        <p><strong>Name:</strong> {{ user.company.name }}</p>
+        <p><strong>Catch Phrase:</strong> {{ user.company.catchPhrase }}</p>
+        <p><strong>Business:</strong> {{ user.company.bs }}</p>
+      </div>
+
+    </div>
+
+  </p-dialog>
+
+}

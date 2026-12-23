@@ -1,0 +1,177 @@
+<p-sidebar-layout>
+
+  <ng-template #mainContent>
+    <p-sidebar-main>
+      <ng-content />
+    </p-sidebar-main>
+  </ng-template>
+
+  @if (side === 'right') {
+    <ng-container *ngTemplateOutlet="mainContent" />
+  }
+
+  <p-sidebar
+    id="main-sidebar"
+    [side]="side"
+  >
+    <p-sidebar-spacer />
+
+    <p-sidebar-aside>
+      <p-sidebar-panel >
+
+        <p-sidebar-content>
+
+          <p-sidebar-menu>
+
+            <p-sidebar-group>
+
+              <p-sidebar-group-label>
+                WORKSPACE
+              </p-sidebar-group-label>
+
+              <p-sidebar-group-content>
+
+                <p-sidebar-menu>
+
+                  <p-sidebar-menu-item>
+                    <a
+                      pSidebarMenuButton
+                      routerLink="/users"
+                      routerLinkActive="active-menu"
+                    >
+                      <i class="pi pi-users"></i>
+                      <span>User Management</span>
+                    </a>
+                  </p-sidebar-menu-item>
+
+                  <p-sidebar-menu-item>
+                    <a
+                      pSidebarMenuButton
+                      routerLink="/tourist"
+                      routerLinkActive="active-menu"
+                    >
+                      <i class="pi pi-map"></i>
+                      <span>Tourist</span>
+                    </a>
+                  </p-sidebar-menu-item>
+
+                  <p-sidebar-menu-item>
+                    <a
+                      pSidebarMenuButton
+                      routerLink="/sass"
+                      routerLinkActive="active-menu"
+                    >
+                      <i class="pi pi-palette"></i>
+                      <span>Sass</span>
+                    </a>
+                  </p-sidebar-menu-item>
+
+                </p-sidebar-menu>
+
+              </p-sidebar-group-content>
+
+            </p-sidebar-group>
+
+            <!-- configuration -->
+            <p-sidebar-group>
+
+              <p-accordion [multiple]="false">
+
+                <p-accordion-panel value="configuration">
+
+                  <p-accordion-header>
+                    <div class="configuration-heading">
+                      <i class="pi pi-cog"></i>
+                      <span>Configuration</span>
+                    </div>
+                  </p-accordion-header>
+
+                  <p-accordion-content>
+
+                    <div class="configuration-options">
+
+                      <button
+                        type="button"
+                        class="configuration-link"
+                        (click)="toggleThemeOptions()"
+                      >
+                        <i class="pi pi-palette"></i>
+                        <span>Theming</span>
+                        <i
+                          class="pi"
+                          [class.pi-chevron-down]="!showThemeOptions"
+                          [class.pi-chevron-up]="showThemeOptions"
+                        ></i>
+                      </button>
+
+                      @if (showThemeOptions) {
+
+                        <div class="theme-panel">
+
+                          <div class="theme-colors">
+
+                            @for (color of themeColors; track color.name) {
+
+                              <button
+                                type="button"
+                                class="color-option"
+                                [class.color-selected]="selectedColor === color.value"
+                                [style.--swatch-color]="color.value"
+                                [title]="color.name"
+                                [attr.aria-label]="'Select ' + color.name + ' theme'"
+                                (click)="changeTheme(color.value)"
+                              >
+
+                                <span class="color-circle"></span>
+
+                                <span class="color-name">
+                                  {{ color.name }}
+                                </span>
+
+                                @if (selectedColor === color.value) {
+                                  <i class="pi pi-check"></i>
+                                }
+
+                              </button>
+
+                            }
+
+                          </div>
+
+                        </div>
+
+                      }
+
+                      <!-- web con -->
+                      <a
+                        class="configuration-link"
+                        routerLinkActive="active-menu"
+                      >
+                        <i class="pi pi-globe"></i>
+                        <span>Web Configuration</span>
+                      </a>  
+
+                    </div>
+
+                  </p-accordion-content>
+
+                </p-accordion-panel>
+
+              </p-accordion>
+
+            </p-sidebar-group>
+
+          </p-sidebar-menu>
+
+        </p-sidebar-content>
+
+      </p-sidebar-panel>
+    </p-sidebar-aside>
+
+  </p-sidebar>
+
+  @if (side === 'left') {
+    <ng-container *ngTemplateOutlet="mainContent" />
+  }
+
+</p-sidebar-layout>

@@ -1,0 +1,88 @@
+{
+  "status": "success",
+  "data": [
+    {
+      "countryId": "AU",
+      "countryName": "Australia",
+      "currency": "AUD",
+      "states": [
+        {
+          "stateId": "NSW",
+          "stateName": "New South Wales",
+          "capital": "Sydney",
+          "touristPlaces": [
+            {
+              "id": "nsw-001",
+              "title": "Sydney Opera House",
+              "city": "Sydney",
+              "category": "Landmark",
+              "rating": 4.9,
+              "reviewsCount": 14250,
+              "entryFee": 43,
+              "bestTimeToVisit": "September to November",
+              "imageUrl": "https://unsplash.com",
+              "shortDescription": "Iconic performing arts centre on Sydney Harbour known for its sail-like roof design."
+            },
+            {
+              "id": "nsw-002",
+              "title": "Blue Mountains National Park",
+              "city": "Katoomba",
+              "category": "Nature",
+              "rating": 4.8,
+              "reviewsCount": 9840,
+              "entryFee": 8,
+              "bestTimeToVisit": "March to May",
+              "imageUrl": "https://unsplash.com",
+              "shortDescription": "Famous for dramatic cliffs, eucalyptus forests, waterfalls, and the Three Sisters rock formation."
+            }
+          ]
+        },
+        {
+          "stateId": "VIC",
+          "stateName": "Victoria",
+          "capital": "Melbourne",
+          "touristPlaces": [
+            {
+              "id": "vic-001",
+              "title": "Great Ocean Road",
+              "city": "Torquay",
+              "category": "Scenic Drive",
+              "rating": 4.9,
+              "reviewsCount": 11200,
+              "entryFee": 0,
+              "bestTimeToVisit": "December to February",
+              "imageUrl": "https://unsplash.com",
+              "shortDescription": "243-km coastal stretch featuring the famous Twelve Apostles limestone stacks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "countryId": "IN",
+      "countryName": "India",
+      "currency": "INR",
+      "states": [
+        {
+          "stateId": "WB",
+          "stateName": "West Bengal",
+          "capital": "Kolkata",
+          "touristPlaces": [
+            {
+              "id": "wb-001",
+              "title": "Victoria Memorial",
+              "city": "Kolkata",
+              "category": "Heritage",
+              "rating": 4.7,
+              "reviewsCount": 18500,
+              "entryFee": 50,
+              "bestTimeToVisit": "October to February",
+              "imageUrl": "https://unsplash.com",
+              "shortDescription": "Grand white-marble museum and monument surrounded by lush gardens."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

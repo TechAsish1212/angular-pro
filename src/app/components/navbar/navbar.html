@@ -1,0 +1,145 @@
+<!-- <header class="w-full bg-white shadow-sm border-b border-gray-200">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <p-menubar>
+
+      <ng-template #start>
+
+        <div class="flex items-center gap-2 mr-6">
+
+          <p-button
+            icon="pi pi-bars"
+            severity="secondary"
+            [text]="true"
+            (onClick)="toggleMenu()"
+            ariaLabel="Toggle sidebar"
+          />
+
+          <span class="text-xl font-bold text-gray-900">
+            NuEdge Corporate
+          </span>
+
+        </div>
+
+      </ng-template>
+
+      <ng-template #end>
+
+        <div class="flex items-center gap-3">
+
+          <p-select
+            [options]="sidebarPositions"
+            [ngModel]="sidebarPosition"
+            (ngModelChange)="changeSidebarPosition($event)"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Sidebar position"
+            [style]="{ width: '155px' }"
+          />
+
+          <p-button
+            [icon]="isDark ? 'pi pi-sun' : 'pi pi-moon'"
+            severity="secondary"
+            [text]="true"
+            (onClick)="modeToggle()"
+            [label]="isDark ? 'Light' : 'Dark'"
+          />
+
+          @if (isLoggedIn()) {
+
+            <p-button
+              label="Logout"
+              icon="pi pi-sign-out"
+              severity="danger"
+              (onClick)="logout()"
+            />
+
+          } @else {
+
+            <p-button
+              label="Login"
+              icon="pi pi-sign-in"
+              (onClick)="goToLogin()"
+            />
+
+          }
+
+        </div>
+
+      </ng-template>
+
+    </p-menubar>
+
+  </div>
+
+</header> -->
+
+
+<header class="w-full bg-white dark:bg-surface-900 border-b border-surface-200 dark:border-surface-700">
+
+  <div class="px-4">
+
+    <p-menubar>
+
+      <ng-template #start>
+
+        <div class="flex items-center gap-3">
+
+          <span class="text-xl font-bold">
+            NuEdge Corporate
+          </span>
+
+        </div>
+
+      </ng-template>
+
+      <ng-template #end>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <p-selectbutton
+            [options]="sideOptions"
+            [ngModel]="sidebarPosition"
+            (ngModelChange)="sidebarPositionChange.emit($event)"
+            optionLabel="label"
+            optionValue="value"
+            [allowEmpty]="false"
+          />
+
+         
+
+          <p-button
+            [icon]="isDark ? 'pi pi-sun' : 'pi pi-moon'"
+            severity="secondary"
+            [text]="true"
+            (onClick)="modeToggle()"
+          />
+
+          @if (isLoggedIn()) {
+
+            <p-button
+              label="Logout"
+              icon="pi pi-sign-out"
+              severity="danger"
+              (onClick)="logout()"
+            />
+
+          } @else {
+
+            <p-button
+              label="Login"
+              icon="pi pi-sign-in"
+              (onClick)="goToLogin()"
+            />
+
+          }
+
+        </div>
+
+      </ng-template>
+
+    </p-menubar>
+
+  </div>
+
+</header>
