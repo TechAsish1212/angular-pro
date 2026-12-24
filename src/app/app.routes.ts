@@ -9,6 +9,7 @@ import { PageNotFound } from './components/page-not-found/page-not-found';
 import { Sass } from './sass/sass';
 
 import { guestGuard } from './guards/guest-guard';
+import { WebConfiguration } from './components/web-configuration/web-configuration';
 
 export const routes: Routes = [
 
@@ -17,11 +18,13 @@ export const routes: Routes = [
     redirectTo: 'users',
     pathMatch: 'full'
   },
-
-//   {
-//     path: 'home',
-//     component: Home
-//   },
+  {
+    path: 'web-configuration',
+    loadComponent: () =>
+      import('./components/web-configuration/web-configuration').then(
+        m => m.WebConfiguration
+      )
+  },
 
   {
     path: 'users',

@@ -1,0 +1,65 @@
+<div class="web-configuration">
+
+  <div class="configuration-tabs">
+
+    <button
+      type="button"
+      [class.active]="activeConfigurationTab === 'sidebar'"
+      (click)="selectConfigurationTab('sidebar')"
+    >
+      <i class="pi pi-window-maximize"></i>
+      Sidebar Configuration
+    </button>
+
+    <button
+      type="button"
+      [class.active]="activeConfigurationTab === 'header'"
+      (click)="selectConfigurationTab('header')"
+    >
+      <i class="pi pi-th-large"></i>
+      Header Configuration
+    </button>
+
+  </div>
+
+  <div class="configuration-content">
+
+    @switch (activeConfigurationTab) {
+
+      @case ('sidebar'){ 
+        <div class="configuration-panel">
+
+        <h2>Sidebar Configuration</h2>
+
+        <div class="config-field">
+
+          <div class="config-field-header">
+            <label for="sidebarWidth">Sidebar Width</label>
+            <span class="config-value">{{ sidebarWidth }}px</span>
+          </div>
+
+          <input id="sidebarWidth" type="range" class="config-slider" [min]="minSidebarWidth" [max]="maxSidebarWidth"
+            step="4" [value]="sidebarWidth" [style.--slider-fill.%]="sliderFillPercent"
+            (input)="onSidebarWidthInput($event)" />
+
+          <div class="config-scale">
+            <span>{{ minSidebarWidth }}px</span>
+            <span>{{ maxSidebarWidth }}px</span>
+          </div>
+
+        </div>
+
+      </div>
+    }
+
+      @case ('header') {
+        <div class="configuration-panel">
+          <h2>Header Configuration</h2>
+        </div>
+      }
+
+    }
+
+  </div>
+
+</div>

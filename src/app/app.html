@@ -1,64 +1,21 @@
-<!-- @if (!hideNav()) {
-
-  <app-navbar
-    (menuToggle)="toggleSidebar()"
-    [sidebarPosition]="sidebarPosition()"
-    (sidebarPositionChange)="changeSidebarPosition($event)"
-  />
-
-  <app-sidebar
-    [(visible)]="sidebarVisible"
-    [position]="sidebarPosition()"
-  />
-
-}
-
-<router-outlet /> -->
-
-<!-- 
 @if (!hideNav()) {
 
   <app-navbar
     [sidebarPosition]="sidebarPosition()"
     (sidebarPositionChange)="changeSidebarPosition($event)"
-    [sidebarVariant]="sidebarVariant()"
-    (sidebarVariantChange)="changeSidebarVariant($event)"
-    [sidebarCollapsible]="sidebarCollapsible()"
-    (sidebarCollapsibleChange)="changeCollapsible($event)"
-    [sidebarOverlay]="sidebarOverlay()"
-    (sidebarOverlayChange)="changeOverlay($event)"
-    [sidebarOpenOnHover]="sidebarOpenOnHover()"
-    (sidebarOpenOnHoverChange)="changeOpenOnHover($event)"
-    [sidebarBackdrop]="sidebarBackdrop()"
-    (sidebarBackdropChange)="changeBackdrop($event)"
-  />
-
-  <app-sidebar
-    [position]="sidebarPosition()"
-    [variant]="sidebarVariant()"
-    [collapsible]="sidebarCollapsible()"
-    [overlay]="sidebarOverlay()"
-    [openOnHover]="sidebarOpenOnHover()"
-    [backdrop]="sidebarBackdrop()"
-  />
-
-} @else {
-
-  <router-outlet />
-
-} -->
-
-@if (!hideNav()) {
-  <app-navbar
-    [sidebarPosition]="sidebarPosition()"
-    (sidebarPositionChange)="changeSidebarPosition($event)"
+    (menuToggle)="toggleMobileSidebar()"
   />
 
   <app-sidebar
     [side]="sidebarPosition()"
+    [mobileOpen]="mobileSidebarOpen()"
+    (mobileOpenChange)="onMobileSidebarOpenChange($event)"
   >
     <router-outlet />
   </app-sidebar>
+
 } @else {
+
   <router-outlet />
+
 }

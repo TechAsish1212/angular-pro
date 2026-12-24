@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
+
+type TabConfig= 'header' | 'sidebar';
 
 @Injectable({ providedIn: 'root' })
 export class WebConfigService {
@@ -9,6 +11,14 @@ export class WebConfigService {
   readonly DEFAULT_SIDEBAR_WIDTH = 260;
 
   private readonly STORAGE_KEY = 'app-sidebar-width';
+  
+  private configTabSubject=new Subject<TabConfig>();
+  readonly configtab$=this.configTabSubject.asObservable()
+
+  openConfigTab(tab:TabConfig):void{
+    this.configTabSubject.next(tab); 
+  }
+
 
   private sidebarWidthSubject = new BehaviorSubject<number>(
     this.readSavedWidth()
