@@ -1,4 +1,4 @@
-<div class="web-configuration">
+<!-- <div class="web-configuration">
 
   <div class="configuration-tabs">
 
@@ -51,6 +51,206 @@
 
       </div>
     }
+
+      @case ('header') {
+        <div class="configuration-panel">
+          <h2>Header Configuration</h2>
+        </div>
+      }
+
+    }
+
+  </div>
+
+</div> -->
+
+
+<div class="web-configuration">
+
+  <div class="configuration-tabs">
+
+    <button
+      type="button"
+      [class.active]="activeConfigurationTab === 'sidebar'"
+      (click)="selectConfigurationTab('sidebar')"
+    >
+      <i class="pi pi-window-maximize"></i>
+      Sidebar Configuration
+    </button>
+
+    <button
+      type="button"
+      [class.active]="activeConfigurationTab === 'header'"
+      (click)="selectConfigurationTab('header')"
+    >
+      <i class="pi pi-th-large"></i>
+      Header Configuration
+    </button>
+
+  </div>
+
+  <div class="configuration-content">
+
+    @switch (activeConfigurationTab) {
+
+      @case ('sidebar') {
+
+        <div class="configuration-panel">
+
+          <div class="panel-header">
+            <h2>Sidebar Configuration</h2>
+
+           
+          </div>
+
+
+          <div class="config-card">
+            <div class="config-card-header">
+              <span class="config-card-title">
+                <i class="pi pi-arrows-h"></i>
+                Sidebar Width
+              </span>
+            </div>
+
+            <div class="config-field">
+
+              <div class="config-field-header">
+                <label for="sidebarWidth">Width</label>
+                <span class="config-value">{{ sidebarWidth }}px</span>
+              </div>
+
+              <input
+                id="sidebarWidth"
+                type="range"
+                class="config-slider"
+                [min]="minSidebarWidth"
+                [max]="maxSidebarWidth"
+                step="4"
+                [value]="sidebarWidth"
+                [style.--slider-fill.%]="sliderFillPercent"
+                (input)="onSidebarWidthInput($event)"
+              />
+
+              <div class="config-scale">
+                <span>{{ minSidebarWidth }}px</span>
+                <span>{{ maxSidebarWidth }}px</span>
+              </div>
+
+            </div>
+          </div>
+
+          @for (s of sections; track s.id) {
+
+            <div class="config-card">
+
+              <div class="config-card-header">
+                <span class="config-card-title">
+                  <i [class]="s.icon"></i>
+                  {{ s.label }}
+                </span>
+
+                <button
+                  type="button"
+                  class="remove-btn"
+                  title="Remove section"
+                  aria-label="Remove section"
+                  (click)="removeSection(s.id)"
+                >
+                  <i class="pi pi-times"></i>
+                </button>
+              </div>
+
+              @switch (s.id) {
+
+               
+
+                @case ('typography') {
+                  <div class="config-field">
+
+                    <div class="config-field-header">
+                      <label for="fontSize">Font Size</label>
+                      <span class="config-value">{{ typography.fontSize }}px</span>
+                    </div>
+                    <input
+                      id="fontSize"
+                      type="range"
+                      class="config-slider"
+                      min="12"
+                      max="20"
+                      step="1"
+                      [value]="typography.fontSize"
+                      (input)="onFontSizeInput($event)"
+                    />
+
+                    <div class="config-field-header">
+                      <label for="fontColor">Font Color</label>
+                      <span class="config-value">{{ typography.fontColor }}</span>
+                    </div>
+                    <input
+                      id="fontColor"
+                      type="color"
+                      class="config-color"
+                      [value]="typography.fontColor"
+                      (input)="onFontColorInput($event)"
+                    />
+
+                    <div class="config-field-header">
+                      <label for="bgColor">Background Color</label>
+                      <span class="config-value">{{ typography.bgColor }}</span>
+                    </div>
+                    <input
+                      id="bgColor"
+                      type="color"
+                      class="config-color"
+                      [value]="typography.bgColor"
+                      (input)="onBgColorInput($event)"
+                    />
+ 
+                    <div class="config-field-header">
+                      <label for="fontFamily">Font Family</label>
+                    </div>
+                    <select
+                      id="fontFamily"
+                      class="config-select"
+                      [value]="typography.fontFamily"
+                      (change)="onFontFamilyChange($event)"
+                    >
+                      <option value="system-ui">System UI</option>
+                      <option value="Inter, sans-serif">Inter</option>
+                      <option value="Arial, sans-serif">Arial</option>
+                      <option value="'Segoe UI', sans-serif">Segoe UI</option>
+                      <option value="Roboto, sans-serif">Roboto</option>
+                      <option value="Georgia, serif">Georgia</option>
+                      <option value="'Courier New', monospace">Courier New</option>
+                    </select>
+
+                  </div>
+                }
+
+              }
+
+            </div>
+
+          }
+
+          @if (sections.length === 0) {
+            <div class="config-empty">
+              <i class="pi pi-inbox"></i>
+              <p>All sections were removed.</p>
+              <button
+                type="button"
+                class="restore-btn"
+                (click)="restoreSections()"
+              >
+                <i class="pi pi-refresh"></i>
+                Restore defaults
+              </button>
+            </div>
+          }
+
+        </div>
+
+      }
 
       @case ('header') {
         <div class="configuration-panel">

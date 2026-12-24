@@ -1,4 +1,4 @@
-:host {
+/* :host {
   display: block;
   width: 100%;
   height: calc(100dvh - 64px);
@@ -6,7 +6,6 @@
   overflow: hidden;
 }
 
-/* Main layout */
 
 :host ::ng-deep p-sidebar-layout {
   display: flex !important;
@@ -25,8 +24,6 @@
   height: 100%;
   overflow-y: auto;
 }
-
-/* Desktop sidebar */
 
 :host ::ng-deep p-sidebar {
   display: block;
@@ -51,7 +48,7 @@
   overflow-y: auto;
 }
 
-/* Configuration */
+
 
 .configuration-heading {
   display: flex;
@@ -79,6 +76,237 @@
   text-align: left;
   text-decoration: none;
   font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.configuration-link:hover {
+  background: var(--surface-hover);
+}
+
+.configuration-link .pi-chevron-down,
+.configuration-link .pi-chevron-up {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+
+.theme-panel {
+  padding: 12px;
+  margin: 5px 0 10px 10px;
+  border-left: 2px solid var(--surface-border);
+}
+
+.theme-colors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.color-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 8px 5px;
+  border: 1px solid var(--surface-border);
+  border-radius: 7px;
+  background: var(--surface-card);
+  color: var(--text-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.color-option:hover,
+.color-option.color-selected {
+  border-color: var(--swatch-color);
+  background: var(--surface-hover);
+}
+
+.color-circle {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--swatch-color);
+}
+
+.color-name {
+  overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.color-option .pi-check {
+  margin-left: auto;
+  color: var(--swatch-color);
+  font-size: 11px;
+}
+
+
+.active-menu {
+  background-color: var(--p-primary-color, #10b981) !important;
+  color: #fff !important;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.active-menu i {
+  color: #fff !important;
+}
+
+
+@media screen and (max-width: 768px) {
+
+  :host {
+    height: calc(100dvh - 64px);
+  }
+
+  :host ::ng-deep p-sidebar-layout {
+    display: block !important;
+  }
+
+  :host ::ng-deep p-sidebar-main {
+    width: 100%;
+    height: 100%;
+  }
+
+
+  :host ::ng-deep .p-drawer {
+    color: var(--text-color);
+  }
+
+  :host ::ng-deep .p-drawer-content {
+    overflow-y: auto;
+  }
+
+}
+
+@media screen and (max-width: 480px) {
+
+  .configuration-link {
+    padding: 13px 12px;
+  }
+
+} */
+
+
+:host {
+  display: block;
+  width: 100%;
+  height: calc(100dvh - 64px);
+  min-height: 0;
+  overflow: hidden;
+
+  font-size: var(--sidebar-font-size, 14px);
+  font-family: var(--sidebar-font-family, inherit);
+  color: var(--sidebar-font-color, var(--text-color));
+}
+
+/* Main layout */
+
+:host ::ng-deep p-sidebar-layout {
+  display: flex !important;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+:host ::ng-deep p-sidebar-main {
+  display: flex;
+  flex: 1 1 auto !important;
+  flex-direction: column;
+  min-width: 0 !important;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Desktop sidebar surface */
+
+:host ::ng-deep p-sidebar,
+:host ::ng-deep p-sidebar .p-sidebar-aside,
+:host ::ng-deep p-sidebar .p-sidebar-panel,
+:host ::ng-deep p-sidebar  {
+  background: var(--sidebar-bg, var(--surface-card)) !important;
+  color: var(--sidebar-font-color, var(--text-color)) !important;
+  font-size: var(--sidebar-font-size, 14px) !important;
+  font-family: var(--sidebar-font-family, inherit) !important;
+}
+
+:host ::ng-deep p-sidebar {
+  display: block;
+  flex: 0 0 auto !important;
+  width: var(--sidebar-width, 260px) !important;
+  min-width: var(--sidebar-width, 260px) !important;
+  max-width: var(--sidebar-width, 260px) !important;
+  transition: width 0.2s ease;
+}
+
+:host ::ng-deep p-sidebar .p-sidebar-aside,
+:host ::ng-deep p-sidebar .p-sidebar-panel,
+:host ::ng-deep p-sidebar .p-sidebar-content,
+:host ::ng-deep p-sidebar p-sidebar-menu {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+:host ::ng-deep p-sidebar-content {
+  overflow-y: auto;
+}
+
+/* Mobile drawer surface */
+
+:host ::ng-deep .p-drawer,
+:host ::ng-deep .p-drawer-content {
+  background: var(--sidebar-bg, var(--surface-card)) !important;
+  color: var(--sidebar-font-color, var(--text-color)) !important;
+  font-size: var(--sidebar-font-size, 14px) !important;
+  font-family: var(--sidebar-font-family, inherit) !important;
+}
+
+/* Menu links inherit sidebar typography */
+
+.configuration-link,
+:host ::ng-deep a[pSidebarMenuButton] {
+  color: var(--sidebar-font-color, var(--text-color));
+  font-size: var(--sidebar-font-size, 14px);
+  font-family: var(--sidebar-font-family, inherit);
+}
+
+/* Configuration */
+
+.configuration-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.configuration-options {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 8px;
+}
+
+.configuration-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--sidebar-font-color, var(--text-color));
+  text-align: left;
+  text-decoration: none;
+  font-size: var(--sidebar-font-size, 14px);
+  font-family: var(--sidebar-font-family, inherit);
   cursor: pointer;
   transition: background 0.2s ease;
 }
@@ -178,13 +406,6 @@
     height: 100%;
   }
 
-  /* PrimeNG Drawer */
-
-  :host ::ng-deep .p-drawer {
-    background: var(--surface-card);
-    color: var(--text-color);
-  }
-
   :host ::ng-deep .p-drawer-content {
     overflow-y: auto;
   }
@@ -197,4 +418,209 @@
     padding: 13px 12px;
   }
 
+}
+
+/* ============================================================
+   Configuration accordion — match sidebar surface
+   PrimeNG v18+ (p-accordionheader / p-accordioncontent / p-accordionpanel)
+   + legacy fallbacks (.p-accordion-header / .p-accordion-content)
+   ============================================================ */
+
+/* Container + panel */
+:host ::ng-deep p-accordion,
+:host ::ng-deep p-accordion-panel,
+:host ::ng-deep .p-accordion,
+:host ::ng-deep .p-accordionpanel {
+  background: transparent !important;
+  color: var(--sidebar-font-color, var(--text-color)) !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: var(--sidebar-font-size, 14px) !important;
+  font-family: var(--sidebar-font-family, inherit) !important;
+}
+
+/* Header — both legacy (.p-accordion-header) and v18 (p-accordionheader) */
+:host ::ng-deep .p-accordion-header,
+:host ::ng-deep p-accordionheader,
+:host ::ng-deep .p-accordionheader {
+  display: flex;
+  background: transparent !important;
+  color: var(--sidebar-font-color, var(--text-color)) !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* The clickable header link/button inside the header */
+:host ::ng-deep .p-accordion-header-link,
+:host ::ng-deep .p-accordion-header > a,
+:host ::ng-deep .p-accordion-toggle-icon,
+:host ::ng-deep p-accordionheader button,
+:host ::ng-deep p-accordionheader a,
+:host ::ng-deep .p-accordionheader button,
+:host ::ng-deep .p-accordionheader a {
+  display: flex !important;
+  align-items: center;
+  width: 100%;
+  background: transparent !important;
+  color: var(--sidebar-font-color, var(--text-color)) !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 10px 12px !important;
+  font-size: var(--sidebar-font-size, 14px) !important;
+  font-family: var(--sidebar-font-family, inherit) !important;
+  cursor: pointer;
+}
+
+/* Hover on header */
+:host ::ng-deep .p-accordion-header-link:hover,
+:host ::ng-deep p-accordionheader button:hover,
+:host ::ng-deep .p-accordionheader button:hover {
+  background: var(--surface-hover) !important;
+  border-radius: 7px;
+}
+
+/* Content — both legacy (.p-accordion-content) and v18 (p-accordioncontent) */
+:host ::ng-deep .p-accordion-content,
+:host ::ng-deep p-accordioncontent,
+:host ::ng-deep .p-accordioncontent {
+  background: transparent !important;
+  color: var(--sidebar-font-color, var(--text-color)) !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* The inner content wrapper PrimeNG v18 renders */
+:host ::ng-deep p-accordioncontent > div,
+:host ::ng-deep .p-accordioncontent-content {
+  background: transparent !important;
+  color: var(--sidebar-font-color, var(--text-color)) !important;
+  padding: 0 !important;
+}
+
+/* Ensure no border line appears under the header */
+:host ::ng-deep .p-accordion-header::after,
+:host ::ng-deep p-accordionheader::after {
+  display: none !important;
+}
+
+/* Toggle icon inherits color */
+:host ::ng-deep .p-accordion-toggle-icon,
+:host ::ng-deep p-accordionheader .p-icon,
+:host ::ng-deep .p-accordionheader i {
+  color: var(--sidebar-font-color, var(--text-color)) !important;
+  background: transparent !important;
+}
+
+/* Configuration heading + links inherit sidebar typography */
+.configuration-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sidebar-font-color, var(--text-color));
+  font-size: var(--sidebar-font-size, 14px);
+  font-family: var(--sidebar-font-family, inherit);
+}
+
+.configuration-options {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 8px;
+  background: transparent;
+}
+
+.configuration-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--sidebar-font-color, var(--text-color));
+  text-align: left;
+  text-decoration: none;
+  font-size: var(--sidebar-font-size, 14px);
+  font-family: var(--sidebar-font-family, inherit);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.configuration-link:hover {
+  background: var(--surface-hover);
+}
+
+/* Theme panel swatches inside accordion */
+.theme-panel {
+  padding: 12px;
+  margin: 5px 0 10px 10px;
+  border-left: 2px solid var(--surface-border);
+}
+
+.theme-colors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.color-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 8px 5px;
+  border: 1px solid var(--surface-border);
+  border-radius: 7px;
+  background: var(--surface-card);
+  color: var(--sidebar-font-color, var(--text-color));
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.color-option:hover,
+.color-option.color-selected {
+  border-color: var(--swatch-color);
+  background: var(--surface-hover);
+}
+
+.color-circle {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--swatch-color);
+}
+
+.color-name {
+  overflow: hidden;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.color-option .pi-check {
+  margin-left: auto;
+  color: var(--swatch-color);
+  font-size: 11px;
+}
+
+/* Active menu stays readable on any sidebar background */
+.active-menu {
+  background-color: var(--p-primary-color, #10b981) !important;
+  color: #fff !important;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.active-menu i {
+  color: #fff !important;
 }

@@ -1,4 +1,4 @@
-:host {
+/* :host {
   display: block;
   width: 100%;
   height: 100%;
@@ -208,4 +208,350 @@ config-slider {
 
 .config-slider::-moz-range-thumb:hover {
   transform: scale(1.05);
+} */
+
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.web-configuration {
+  width: 100%;
+  padding: 20px;
+}
+
+/* Tabs */
+
+.configuration-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.configuration-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--surface-border);
+  border-radius: 8px;
+  background: var(--surface-card);
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.configuration-tabs button.active {
+  background: var(--p-primary-color);
+  color: white;
+  border-color: var(--p-primary-color);
+}
+
+/* Content shell */
+
+.configuration-content {
+  min-height: 300px;
+  padding: 24px;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+}
+
+.configuration-panel h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Restore / add removed sections */
+
+.restore-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.restore-label {
+  color: var(--text-color-secondary);
+  font-size: 12px;
+}
+
+.restore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px dashed var(--surface-border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.restore-btn:hover {
+  background: var(--surface-hover);
+}
+
+/* Cards */
+
+.config-card {
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  background: var(--surface-card);
+}
+
+.config-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.config-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--surface-border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-color-secondary);
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+/* Fields */
+
+.config-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 480px;
+}
+
+.config-field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.config-field-header label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.config-value {
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--surface-hover);
+  color: var(--p-primary-color);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.config-hint {
+  margin: 0;
+  color: var(--text-color-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Slider */
+
+.config-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  background: gray;
+  outline: none;
+  cursor: pointer;
+  margin: 6px 0;
+}
+
+.config-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--surface-border);
+}
+
+.config-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -7px;
+  border: none;
+  border-radius: 50%;
+  background: var(--p-primary-color, #10b981);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.config-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.05);
+}
+
+.config-slider::-moz-range-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--surface-border);
+}
+
+.config-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: var(--p-primary-color, #10b981);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.config-slider::-moz-range-thumb:hover {
+  transform: scale(1.05);
+}
+
+.config-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-color-secondary);
+  font-size: 11px;
+}
+
+/* Color + select inputs */
+
+.config-color {
+  width: 56px;
+  height: 36px;
+  padding: 2px;
+  border: 1px solid var(--surface-border);
+  border-radius: 7px;
+  background: var(--surface-card);
+  cursor: pointer;
+}
+
+.config-select {
+  width: 100%;
+  max-width: 280px;
+  padding: 9px 12px;
+  border: 1px solid var(--surface-border);
+  border-radius: 7px;
+  background: var(--surface-card);
+  color: var(--text-color);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Theme swatches */
+
+.theme-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.theme-swatch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--surface-border);
+  border-radius: 7px;
+  background: var(--surface-card);
+  color: var(--text-color);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.theme-swatch:hover,
+.theme-swatch.selected {
+  border-color: var(--swatch-color);
+  background: var(--surface-hover);
+}
+
+.theme-swatch-circle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--swatch-color);
+  flex-shrink: 0;
+}
+
+.theme-swatch .pi-check {
+  margin-left: auto;
+  color: var(--swatch-color);
+  font-size: 11px;
+}
+
+/* Empty state */
+
+.config-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 30px;
+  color: var(--text-color-secondary);
+  text-align: center;
+}
+
+.config-empty .pi {
+  font-size: 28px;
+  opacity: 0.6;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .web-configuration {
+    padding: 12px;
+  }
+
+  .configuration-tabs {
+    flex-direction: column;
+  }
+
+  .configuration-tabs button {
+    width: 100%;
+  }
+
+  .configuration-content {
+    padding: 16px;
+  }
+
+  .config-field {
+    max-width: 100%;
+  }
 }

@@ -42,12 +42,9 @@ import { WebConfigService } from '../../service/wb-config';
 export class Sidebar implements OnInit, OnDestroy, OnChanges {
 
   @Input() side: SidebarSide = 'left';
-
-  // ---- Mobile open controlled by parent (navbar hamburger) ----
   @Input() mobileOpen = false;
-
   @Output() mobileOpenChange = new EventEmitter<boolean>();
-  // ------------------------------------------------------------
+
 
   private wbConfig = inject(WebConfigService);
   private destroy$ = new Subject<void>();
@@ -77,6 +74,7 @@ export class Sidebar implements OnInit, OnDestroy, OnChanges {
       this.selectedColor = savedColor;
     }
     this.applyTheme(this.selectedColor);
+    console.log("color:: ",savedColor)
   }
 
   ngOnInit(): void {
@@ -89,7 +87,6 @@ export class Sidebar implements OnInit, OnDestroy, OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['mobileOpen']) {
-      // no-op — kept so Angular CD runs when parent flips it
     }
   }
 
@@ -106,17 +103,12 @@ export class Sidebar implements OnInit, OnDestroy, OnChanges {
     }
   }
 
-  /**
-   * Called by the PrimeNG drawer when it opens/closes itself
-   * (backdrop click, ESC, close icon). Emits back to parent.
-   */
+
   onDrawerVisibleChange(visible: boolean): void {
     this.setMobileOpen(visible);
   }
 
-  /**
-   * Close the drawer from menu links.
-   */
+
   closeMobileSidebar(): void {
     if (this.isMobile) {
       this.setMobileOpen(false);
@@ -129,14 +121,12 @@ export class Sidebar implements OnInit, OnDestroy, OnChanges {
     this.mobileOpenChange.emit(visible);
   }
 
-  // ---------------- Configuration ----------------
-
   openWebConfiguration(): void {
     this.wbConfig.openConfigTab('sidebar');
     this.closeMobileSidebar();
   }
 
-  // ---------------- Theme ----------------
+
 
   toggleThemeOptions(): void {
     this.showThemeOptions = !this.showThemeOptions;
