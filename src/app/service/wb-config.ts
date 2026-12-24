@@ -1,28 +1,55 @@
+import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 
-import { Injectable, signal } from '@angular/core';
-
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class WebConfigService {
 
-  // Sidebar width
-  readonly sidebarWidth = signal<number>(260);
+  readonly MIN_SIDEBAR_WIDTH = 200;
+  readonly MAX_SIDEBAR_WIDTH = 420;
+  readonly DEFAULT_SIDEBAR_WIDTH = 260;
 
-  readonly minSidebarWidth = 180;
-  readonly maxSidebarWidth = 400;
+  private readonly STORAGE_KEY = 'app-sidebar-width';
+
+  private sidebarWidthSubject = new BehaviorSubject<number>(
+    this.readSavedWidth()
+  );
+
+  readonly sidebarWidth$ = this.sidebarWidthSubject.asObservable();
+
+  get sidebarWidth(): number {
+    return this.sidebarWidthSubject.value;
+  }
 
   setSidebarWidth(width: number): void {
-    const validWidth = Math.min(
-      this.maxSidebarWidth,
-      Math.max(this.minSidebarWidth, width)
+    const clamped = Math.min(
+      this.MAX_SIDEBAR_WIDTH,
+      Math.max(this.MIN_SIDEBAR_WIDTH, Math.round(width))
     );
 
-    this.sidebarWidth.set(validWidth);
+    this.sidebarWidthSubject.next(clamped);
+    localStorage.setItem(this.STORAGE_KEY, String(clamped));
   }
 
   resetSidebarWidth(): void {
-    this.sidebarWidth.set(260);
+    this.setSidebarWidth(this.DEFAULT_SIDEBAR_WIDTH);
   }
 
+  private readSavedWidth(): number {
+    const saved = localStorage.getItem(this.STORAGE_KEY);
+
+    if (!saved) {
+      return this.DEFAULT_SIDEBAR_WIDTH;
+    }
+
+    const parsed = Number(saved);
+
+    if (Number.isNaN(parsed)) {
+      return this.DEFAULT_SIDEBAR_WIDTH;
+    }
+
+    return Math.min(
+      this.MAX_SIDEBAR_WIDTH,
+      Math.max(this.MIN_SIDEBAR_WIDTH, Math.round(parsed))
+    );
+  }
 }
