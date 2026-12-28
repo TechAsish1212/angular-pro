@@ -1,65 +1,3 @@
-// import { Component, inject, OnDestroy, OnInit } from '@angular/core';
-// import { CommonModule } from '@angular/common';
-// import { Subject, takeUntil } from 'rxjs';
-
-// import { WebConfigService } from '../../service/wb-config';
-
-// type ConfigurationTab = 'sidebar' | 'header';
-
-// @Component({
-//   selector: 'app-web-configuration',
-//   standalone: true,
-//   imports: [CommonModule],
-//   templateUrl: './web-configuration.html',
-//   styleUrl: './web-configuration.css'
-// })
-// export class WebConfiguration implements OnInit, OnDestroy {
-
-//   private wbConfig = inject(WebConfigService);
-//   private destroy$ = new Subject<void>();
-
-//   sidebarWidth = this.wbConfig.DEFAULT_SIDEBAR_WIDTH;
-//   readonly minSidebarWidth = this.wbConfig.MIN_SIDEBAR_WIDTH;
-//   readonly maxSidebarWidth = this.wbConfig.MAX_SIDEBAR_WIDTH;
-
-//   activeConfigurationTab: ConfigurationTab = 'sidebar';
-
-//   get sliderFillPercent(): number {
-//     const range = this.maxSidebarWidth - this.minSidebarWidth;
-//     if (range <= 0) return 0;
-//     return ((this.sidebarWidth - this.minSidebarWidth) / range) * 100;
-//   }
-
-//   ngOnInit(): void {
-//     this.wbConfig.sidebarWidth$
-//       .pipe(takeUntil(this.destroy$))
-//       .subscribe(width => {
-//         this.sidebarWidth = width;
-//       });
-
-//     this.wbConfig.configtab$
-//       .pipe(takeUntil(this.destroy$))
-//       .subscribe(tab => {
-//         this.activeConfigurationTab = tab;
-//       });
-//   }
-
-//   ngOnDestroy(): void {
-//     this.destroy$.next();
-//     this.destroy$.complete();
-//   }
-
-//   selectConfigurationTab(tab: ConfigurationTab): void {
-//     this.activeConfigurationTab = tab;
-//   }
-
-//   onSidebarWidthInput(event: Event): void {
-//     const value = Number((event.target as HTMLInputElement).value);
-//     this.wbConfig.setSidebarWidth(value);
-//   }
-// }
-
-
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -112,9 +50,7 @@ export class WebConfiguration implements OnInit, OnDestroy {
   ];
 
   readonly allSections: SidebarSection[] = [
-    { id: 'web',        label: 'Web Configuration', icon: 'pi pi-globe'   },
-    { id: 'theming',    label: 'Theming',           icon: 'pi pi-palette' },
-    { id: 'typography', label: 'Typography',        icon: 'pi pi-font'    }
+    { id: 'typography', label: 'Typography',icon: 'pi pi-font'    }
   ];
 
   get removedSections(): SidebarSection[] {
@@ -171,21 +107,12 @@ export class WebConfiguration implements OnInit, OnDestroy {
     this.wbConfig.setSidebarWidth(value);
   }
 
-  // ---- dynamic sections ----
 
-  removeSection(id: SidebarSectionId): void {
-    this.wbConfig.removeSection(id);
-  }
-
-  addSection(section: SidebarSection): void {
-    this.wbConfig.addSection(section);
-  }
 
   restoreSections(): void {
     this.wbConfig.restoreSections();
   }
 
-  // ---- typography ----
 
   onFontSizeInput(event: Event): void {
     const value = Number((event.target as HTMLInputElement).value);
@@ -207,7 +134,7 @@ export class WebConfiguration implements OnInit, OnDestroy {
     this.wbConfig.setTypography({ fontFamily: value });
   }
 
-  // ---- theme ----
+
 
   changeThemeColor(color: string): void {
     this.selectedTheme = color;
