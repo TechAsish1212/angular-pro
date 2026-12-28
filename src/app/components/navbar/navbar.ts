@@ -23,6 +23,7 @@ import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { SidebarSide } from 'primeng/types/sidebar';
 
 import { Auth } from '../../service/auth';
+import { HeaderConfig, WebConfigService } from '../../service/wb-config';
 
 @Component({
   selector: 'app-navbar',
@@ -43,17 +44,17 @@ export class Navbar implements OnInit {
   private platformId = inject(PLATFORM_ID);
   private authSer = inject(Auth);
   private router = inject(Router);
+  private wbConfig=inject(WebConfigService);
 
   isLoggedIn = this.authSer.isLoggedIn;
-
   isDark = false;
 
   @Input() sidebarPosition: SidebarSide = 'left';
   @Output() sidebarPositionChange = new EventEmitter<SidebarSide>();
-
   @Output() menuToggle = new EventEmitter<void>();
 
   isMobile = window.innerWidth <= 768;
+  header:HeaderConfig=this.wbConfig.header;
 
   sideOptions = [
     { label: 'Left', value: 'left' },
@@ -70,6 +71,10 @@ export class Navbar implements OnInit {
       this.isDark = localStorage.getItem('theme') === 'dark';
       this.applyTheme();
     }
+
+    this.wbConfig.header$.subscribe(cfg=>{
+      this.header=cfg;
+    })
 
   }
 

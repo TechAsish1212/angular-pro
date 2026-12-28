@@ -1,4 +1,4 @@
-<header class="w-full bg-white dark:bg-surface-900 border-b border-surface-200 dark:border-surface-700">
+<!-- <header class="w-full bg-white dark:bg-surface-900 border-b border-surface-200 dark:border-surface-700">
 
   <div class="px-4">
 
@@ -9,14 +9,9 @@
         <div class="flex items-center gap-3">
 
           @if (isMobile) {
-            <button
-              type="button"
-              class="nav-menu-btn"
-              (click)="toggleMenu()"
-              aria-label="Open navigation menu"
-            >
-              <i class="pi pi-bars"></i>
-            </button>
+          <button type="button" class="nav-menu-btn" (click)="toggleMenu()" aria-label="Open navigation menu">
+            <i class="pi pi-bars"></i>
+          </button>
           }
 
           <span class="text-xl font-bold">
@@ -32,6 +27,66 @@
         <div class="flex items-center gap-2 flex-wrap">
 
           @if (!isMobile) {
+          <p-selectbutton [options]="sideOptions" [ngModel]="sidebarPosition"
+            (ngModelChange)="sidebarPositionChange.emit($event)" optionLabel="label" optionValue="value"
+            [allowEmpty]="false" />
+          }
+
+          <p-button [icon]="isDark ? 'pi pi-sun' : 'pi pi-moon'" severity="secondary" [text]="true"
+            (onClick)="modeToggle()" />
+
+          @if (isLoggedIn()) {
+          <p-button label="Logout" icon="pi pi-sign-out" severity="danger" (onClick)="logout()" />
+          } @else {
+          <p-button label="Login" icon="pi pi-sign-in" (onClick)="goToLogin()" />
+          }
+
+        </div>
+
+      </ng-template>
+
+    </p-menubar>
+
+  </div>
+
+</header> -->
+
+
+<header
+  class="app-header"
+  [class.sticky]="header.sticky">
+
+  <div class="header-inner">
+
+    <p-menubar>
+
+      <ng-template #start>
+
+        <div class="header-start">
+
+          @if (isMobile) {
+            <button
+              type="button"
+              class="nav-menu-btn"
+              (click)="toggleMenu()"
+              aria-label="Open navigation menu">
+              <i class="pi pi-bars"></i>
+            </button>
+          }
+
+          <span class="brand-title">
+            {{ header.title }}
+          </span>
+
+        </div>
+
+      </ng-template>
+
+      <ng-template #end>
+
+        <div class="header-end">
+
+          @if (!isMobile && header.showSidebarPosition) {
             <p-selectbutton
               [options]="sideOptions"
               [ngModel]="sidebarPosition"
@@ -42,26 +97,32 @@
             />
           }
 
-          <p-button
-            [icon]="isDark ? 'pi pi-sun' : 'pi pi-moon'"
-            severity="secondary"
-            [text]="true"
-            (onClick)="modeToggle()"
-          />
+          @if (header.showThemeToggle) {
+            <p-button
+              [icon]="isDark ? 'pi pi-sun' : 'pi pi-moon'"
+              severity="secondary"
+              [text]="true"
+              (onClick)="modeToggle()"
+            />
+          }
 
-          @if (isLoggedIn()) {
-            <p-button
-              label="Logout"
-              icon="pi pi-sign-out"
-              severity="danger"
-              (onClick)="logout()"
-            />
-          } @else {
-            <p-button
-              label="Login"
-              icon="pi pi-sign-in"
-              (onClick)="goToLogin()"
-            />
+          @if (header.showLoginButton) {
+
+            @if (isLoggedIn()) {
+              <p-button
+                label="Logout"
+                icon="pi pi-sign-out"
+                severity="danger"
+                (onClick)="logout()"
+              />
+            } @else {
+              <p-button
+                label="Login"
+                icon="pi pi-sign-in"
+                (onClick)="goToLogin()"
+              />
+            }
+
           }
 
         </div>

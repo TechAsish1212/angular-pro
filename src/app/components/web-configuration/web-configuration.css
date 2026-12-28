@@ -341,3 +341,18 @@
     max-width: 100%;
   }
 }
+
+.config-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--surface-border);
+  border-radius: 7px;
+  background: var(--surface-card);
+  color: var(--text-color);
+  font-size: 14px;
+}
+
+.config-input:focus {
+  outline: none;
+  border-color: var(--p-primary-color);
+}

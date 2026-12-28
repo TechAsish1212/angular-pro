@@ -3,19 +3,47 @@
   position: relative;
   z-index: 100;
   width: 100%;
-  height: 64px;
 }
 
-.navbar {
+.app-header {
+  width: 100%;
+  height: var(--header-height, 64px);
+  background: var(--header-bg, #ffffff);
+  color: var(--header-text-color, #111827);
+  border-bottom: 1px solid var(--surface-border);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+}
+
+.app-header.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
   width: 100%;
-  height: 64px;
   padding: 0 20px;
   box-sizing: border-box;
-  background: var(--surface-card);
-  border-bottom: 1px solid var(--surface-border);
+}
+
+.header-start,
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  font-size: 20px;
+  color: var(--header-text-color, #111827);
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--header-text-color, #111827);
+  white-space: nowrap;
 }
 
 .nav-menu-btn {
@@ -26,8 +54,8 @@
   height: 40px;
   border: 1px solid var(--surface-border);
   border-radius: 9px;
-  background: var(--surface-card);
-  color: var(--text-color);
+  background: transparent;
+  color: var(--header-text-color, #111827);
   font-size: 18px;
   cursor: pointer;
 }
@@ -36,13 +64,16 @@
   background: var(--surface-hover);
 }
 
-@media (max-width: 768px) {
-  :host {
-    height: 56px;
-  }
+/* Override PrimeNG menubar surface to inherit header bg / text color */
+:host ::ng-deep .p-menubar {
+  background: transparent !important;
+  border: none !important;
+  color: var(--header-text-color, #111827) !important;
+  padding: 0 !important;
+}
 
-  .navbar {
-    height: 56px;
+@media (max-width: 768px) {
+  .header-inner {
     padding: 0 12px;
   }
 }

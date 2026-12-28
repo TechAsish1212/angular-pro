@@ -7,6 +7,17 @@ export type WorkspaceId = 'users' | 'sass' | 'tourist';
 export type SidebarGroupId = 'workspace' | 'configuration';
 export type ConfigItemId = 'theming' | 'web';
 
+export interface HeaderConfig{
+  title:string;
+  showLoginButton:boolean;
+  showThemeToggle:boolean;
+  showSidebarPosition:boolean;
+  height:number;
+  bgColor:string;
+  textColor:string;
+  sticky:boolean;
+}
+
 export interface ConfigItem {
   id: ConfigItemId;
   label: string;
@@ -53,6 +64,51 @@ export class WebConfigService {
   private readonly GROUP_ORDER_KEY = 'app-sidebar-group-order';
   private readonly CONFIG_KEY = 'app-config-order';
 
+  private readonly HEADER_KEY='app-header-config';
+
+  private headerSubject=new BehaviorSubject<HeaderConfig>(this.readSavedHeader());
+  readonly header$ =this.headerSubject.asObservable();
+
+  get header():HeaderConfig{
+    return this.headerSubject.value;
+  }
+  
+  setHeader(patch:Partial<HeaderConfig>):void{
+    const nxt:HeaderConfig={...this.header,...patch};
+    this.headerSubject.next(nxt);
+    localStorage.setItem(this.HEADER_KEY,JSON.stringify(nxt));
+    this.applyHeader(nxt);
+  }
+
+  private readSavedHeader():HeaderConfig{
+
+    const defaults:HeaderConfig={
+      title:'NuEdge Corporate',
+      showLoginButton:true,
+      showThemeToggle:true,
+      showSidebarPosition:true,
+      height:64,
+      bgColor:'#ffffff',
+      textColor:'111827',
+      sticky:true,
+    }
+
+    const saved=localStorage.getItem(this.HEADER_KEY);
+    if(!saved) return defaults; 
+    try {
+      const parsed=JSON.parse(saved) as Partial<HeaderConfig>;
+      return {...defaults,...parsed}
+    } catch (error) {
+      return defaults;
+    }
+  }
+
+  applyHeader(cfg:HeaderConfig):void{
+    const root=document.documentElement;
+    root.style.setProperty('--header-height',`${cfg.height}px`);
+    root.style.setProperty('--header-bg',cfg.bgColor);
+    root.style.setProperty('--header-text-color',cfg.textColor);
+  }
 
 
   private sidebarWidthSubject = new BehaviorSubject<number>(this.readSavedWidth());

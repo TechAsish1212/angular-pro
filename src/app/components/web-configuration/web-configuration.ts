@@ -7,7 +7,8 @@ import {
   WebConfigService,
   SidebarSection,
   SidebarSectionId,
-  TypographyConfig
+  TypographyConfig,
+  HeaderConfig
 } from '../../service/wb-config';
 
 type ConfigurationTab = 'sidebar' | 'header';
@@ -28,6 +29,8 @@ export class WebConfiguration implements OnInit, OnDestroy {
   readonly minSidebarWidth = this.wbConfig.MIN_SIDEBAR_WIDTH;
   readonly maxSidebarWidth = this.wbConfig.MAX_SIDEBAR_WIDTH;
 
+  header: HeaderConfig = this.wbConfig.header;
+
   activeConfigurationTab: ConfigurationTab = 'sidebar';
 
   sections: SidebarSection[] = [];
@@ -38,19 +41,19 @@ export class WebConfiguration implements OnInit, OnDestroy {
 
   themeColors = [
     { name: 'Emerald', value: '#10b981' },
-    { name: 'Blue',    value: '#3b82f6' },
-    { name: 'Violet',  value: '#8b5cf6' },
-    { name: 'Rose',    value: '#f43f5e' },
-    { name: 'Orange',  value: '#f97316' },
-    { name: 'Amber',   value: '#eab308' },
-    { name: 'Cyan',    value: '#06b6d4' },
-    { name: 'Teal',    value: '#14b8a6' },
-    { name: 'Indigo',  value: '#6366f1' },
-    { name: 'Pink',    value: '#ec4899' }
+    { name: 'Blue', value: '#3b82f6' },
+    { name: 'Violet', value: '#8b5cf6' },
+    { name: 'Rose', value: '#f43f5e' },
+    { name: 'Orange', value: '#f97316' },
+    { name: 'Amber', value: '#eab308' },
+    { name: 'Cyan', value: '#06b6d4' },
+    { name: 'Teal', value: '#14b8a6' },
+    { name: 'Indigo', value: '#6366f1' },
+    { name: 'Pink', value: '#ec4899' }
   ];
 
   readonly allSections: SidebarSection[] = [
-    { id: 'typography', label: 'Typography',icon: 'pi pi-font'    }
+    { id: 'typography', label: 'Typography', icon: 'pi pi-font' }
   ];
 
   get removedSections(): SidebarSection[] {
@@ -91,6 +94,11 @@ export class WebConfiguration implements OnInit, OnDestroy {
         this.typography = cfg;
       });
 
+    this.wbConfig.header$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(cfg => {
+        this.header = cfg
+      });
   }
 
   ngOnDestroy(): void {
@@ -134,7 +142,30 @@ export class WebConfiguration implements OnInit, OnDestroy {
     this.wbConfig.setTypography({ fontFamily: value });
   }
 
+  onHeaderTitleInput(event:Event):void{
+    const value=(event.target as HTMLInputElement).value;
+    this.wbConfig.setHeader({title:value});
+  }
 
+  onHeaderHeightInput(event:Event):void{
+    const value=Number((event.target as HTMLInputElement).value);
+    this.wbConfig.setHeader({height:value});
+  }
+
+  onHeaderBgInput(event:Event):void{
+    const value=(event.target as HTMLInputElement).value;
+    this.wbConfig.setHeader({bgColor:value});
+  }
+
+  onHeaderTextInput(event:Event):void{
+    const value=(event.target as HTMLInputElement).value;
+    this.wbConfig.setHeader({textColor:value}); 
+  }
+
+  onHeaderToggle(field:keyof HeaderConfig,event:Event):void{
+    const chacked=(event.target as HTMLInputElement).checked;
+    this.wbConfig.setHeader({[field]:chacked} as Partial<HeaderConfig>);
+  }
 
   changeThemeColor(color: string): void {
     this.selectedTheme = color;

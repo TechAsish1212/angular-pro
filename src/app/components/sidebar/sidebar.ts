@@ -159,8 +159,6 @@ export class Sidebar implements OnInit, OnDestroy {
     this.applyTheme(color);
   }
 
-  // ---- Drag & drop handlers ----
-
   dropWorkspace(event: CdkDragDrop<WorkspaceItem[]>): void {
     const list = [...this.workspace];
     moveItemInArray(list, event.previousIndex, event.currentIndex);
