@@ -16,6 +16,7 @@ import {
 } from '@angular/forms';
 import { InputPasswordModule } from 'primeng/inputpassword';
 import { ButtonModule } from 'primeng/button';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -33,6 +34,7 @@ export class Login {
 
   private authService = inject(Auth);
   private fb = inject(FormBuilder);
+  private router = inject(Router);
 
   @Output() loginSuccess = new EventEmitter<void>();
   @Output() cancel = new EventEmitter<void>();
@@ -66,6 +68,8 @@ export class Login {
       this.loginSuccess.emit();
 
       this.loginForm.reset();
+
+      this.router.navigate(['/users'], { replaceUrl: true });
 
     } else {
 

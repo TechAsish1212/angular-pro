@@ -1,212 +1,3 @@
-<!-- <p-sidebar-layout [style.--sidebar-width.px]="sidebarWidth">
-
-  <ng-template #mainContent>
-    <p-sidebar-main>
-      <ng-content />
-    </p-sidebar-main>
-  </ng-template>
-
-  @if (side === 'right') {
-    <ng-container *ngTemplateOutlet="mainContent" />
-  }
-
-  @if (!isMobile) {
-
-    <p-sidebar id="main-sidebar" [side]="side">
-
-      <p-sidebar-spacer />
-
-      <p-sidebar-aside>
-        <p-sidebar-panel>
-          <p-sidebar-content>
-
-            <ng-container *ngTemplateOutlet="sidebarMenu" />
-
-          </p-sidebar-content>
-        </p-sidebar-panel>
-      </p-sidebar-aside>
-
-    </p-sidebar>
-
-  }
-
-  @if (side === 'left') {
-    <ng-container *ngTemplateOutlet="mainContent" />
-  }
-
-</p-sidebar-layout>
-
-<p-drawer
-  [visible]="mobileOpen"
-  (visibleChange)="onDrawerVisibleChange($event)"
-  [position]="side"
-  [modal]="true"
-  [blockScroll]="true"
-  [dismissible]="true"
-  [showCloseIcon]="true"
-  [style]="{ width: 'min(300px, 85vw)' }">
-
-  <ng-container *ngTemplateOutlet="sidebarMenu" />
-
-</p-drawer>
-
-
-<ng-template #sidebarMenu>
-
-  <p-sidebar-menu>
-
-    <p-sidebar-group>
-
-      <p-sidebar-group-label>
-        WORKSPACE
-      </p-sidebar-group-label>
-
-      <p-sidebar-group-content>
-
-        <p-sidebar-menu>
-
-          <p-sidebar-menu-item>
-            <a
-              pSidebarMenuButton
-              routerLink="/users"
-              routerLinkActive="active-menu"
-              (click)="closeMobileSidebar()">
-
-              <i class="pi pi-users"></i>
-              <span>User Management</span>
-
-            </a>
-          </p-sidebar-menu-item>
-
-          <p-sidebar-menu-item>
-            <a
-              pSidebarMenuButton
-              routerLink="/tourist"
-              routerLinkActive="active-menu"
-              (click)="closeMobileSidebar()">
-
-              <i class="pi pi-map"></i>
-              <span>Tourist</span>
-
-            </a>
-          </p-sidebar-menu-item>
-
-          <p-sidebar-menu-item>
-            <a
-              pSidebarMenuButton
-              routerLink="/sass"
-              routerLinkActive="active-menu"
-              (click)="closeMobileSidebar()">
-
-              <i class="pi pi-palette"></i>
-              <span>Sass</span>
-
-            </a>
-          </p-sidebar-menu-item>
-
-        </p-sidebar-menu>
-
-      </p-sidebar-group-content>
-
-    </p-sidebar-group>
-
-    <p-sidebar-group>
-
-      <p-accordion [multiple]="false">
-
-        <p-accordion-panel value="configuration">
-
-          <p-accordion-header>
-
-            <div class="configuration-heading">
-              <i class="pi pi-cog"></i>
-              <span>Configuration</span>
-            </div>
-
-          </p-accordion-header>
-
-          <p-accordion-content>
-
-            <div class="configuration-options">
-
-              <button
-                type="button"
-                class="configuration-link"
-                (click)="toggleThemeOptions()">
-
-                <i class="pi pi-palette"></i>
-                <span>Theming</span>
-
-                <i
-                  class="pi"
-                  [class.pi-chevron-down]="!showThemeOptions"
-                  [class.pi-chevron-up]="showThemeOptions">
-                </i>
-
-              </button>
-
-              @if (showThemeOptions) {
-
-                <div class="theme-panel">
-
-                  <div class="theme-colors">
-
-                    @for (color of themeColors; track color.name) {
-
-                      <button
-                        type="button"
-                        class="color-option"
-                        [class.color-selected]="selectedColor === color.value"
-                        [style.--swatch-color]="color.value"
-                        [title]="color.name"
-                        (click)="changeTheme(color.value)">
-
-                        <span class="color-circle"></span>
-
-                        <span class="color-name">
-                          {{ color.name }}
-                        </span>
-
-                        @if (selectedColor === color.value) {
-                          <i class="pi pi-check"></i>
-                        }
-
-                      </button>
-
-                    }
-
-                  </div>
-
-                </div>
-
-              }
-
-              <a
-                class="configuration-link"
-                routerLink="/web-configuration"
-                routerLinkActive="active-menu"
-                (click)="openWebConfiguration()">
-
-                <i class="pi pi-globe"></i>
-                <span>Web Configuration</span>
-
-              </a>
-
-            </div>
-
-          </p-accordion-content>
-
-        </p-accordion-panel>
-
-      </p-accordion>
-
-    </p-sidebar-group>
-
-  </p-sidebar-menu>
-
-</ng-template> -->
-
-
 <p-sidebar-layout [style.--sidebar-width.px]="sidebarWidth">
 
   <ng-template #mainContent>
@@ -220,23 +11,16 @@
   }
 
   @if (!isMobile) {
-
     <p-sidebar id="main-sidebar" [side]="side">
-
       <p-sidebar-spacer />
-
       <p-sidebar-aside>
         <p-sidebar-panel>
           <p-sidebar-content>
-
             <ng-container *ngTemplateOutlet="sidebarMenu" />
-
           </p-sidebar-content>
         </p-sidebar-panel>
       </p-sidebar-aside>
-
     </p-sidebar>
-
   }
 
   @if (side === 'left') {
@@ -264,152 +48,198 @@
 
   <p-sidebar-menu>
 
-    <p-sidebar-group>
+    <!-- GROUP-LEVEL DRAG LIST -->
+    <div
+      cdkDropList
+      id="groupList"
+      cdkDropListLockAxis="y"
+      (cdkDropListDropped)="dropGroup($event)">
 
-      <p-sidebar-group-label>
-        WORKSPACE
-      </p-sidebar-group-label>
+      @for (group of groupOrder; track group.id) {
 
-      <p-sidebar-group-content>
+        <div class="group-drag-wrap" cdkDrag>
 
-        <p-sidebar-menu>
+          @if (group.id === 'workspace') {
 
-          <p-sidebar-menu-item>
-            <a
-              pSidebarMenuButton
-              routerLink="/users"
-              routerLinkActive="active-menu"
-              (click)="closeMobileSidebar()">
+            <p-sidebar-group>
 
-              <i class="pi pi-users"></i>
-              <span>User Management</span>
+              <p-sidebar-group-label>
+                WORKSPACE
+              </p-sidebar-group-label>
 
-            </a>
-          </p-sidebar-menu-item>
+              <p-sidebar-group-content>
 
-          <p-sidebar-menu-item>
-            <a
-              pSidebarMenuButton
-              routerLink="/tourist"
-              routerLinkActive="active-menu"
-              (click)="closeMobileSidebar()">
+                <!-- WORKSPACE ITEM DRAG LIST -->
+                <p-sidebar-menu>
 
-              <i class="pi pi-map"></i>
-              <span>Tourist</span>
+                  <div
+                    cdkDropList
+                    id="workspaceList"
+                    cdkDropListLockAxis="y"
+                    (cdkDropListDropped)="dropWorkspace($event)">
 
-            </a>
-          </p-sidebar-menu-item>
+                    @for (item of workspace; track item.id) {
 
-          <p-sidebar-menu-item>
-            <a
-              pSidebarMenuButton
-              routerLink="/sass"
-              routerLinkActive="active-menu"
-              (click)="closeMobileSidebar()">
+                      <div class="item-drag-wrap" cdkDrag>
 
-              <i class="pi pi-palette"></i>
-              <span>Sass</span>
+                        <p-sidebar-menu-item>
 
-            </a>
-          </p-sidebar-menu-item>
+                          <a
+                            pSidebarMenuButton
+                            [routerLink]="item.route"
+                            routerLinkActive="active-menu"
+                            (click)="closeMobileSidebar()">
 
-        </p-sidebar-menu>
+                            <i [class]="item.icon"></i>
+                            <span>{{ item.label }}</span>
 
-      </p-sidebar-group-content>
+                          </a>
 
-    </p-sidebar-group>
+                        </p-sidebar-menu-item>
 
-    <p-sidebar-group>
-
-      <p-accordion [multiple]="false">
-
-        <p-accordion-panel value="configuration">
-
-          <p-accordion-header>
-
-            <div class="configuration-heading">
-              <i class="pi pi-cog"></i>
-              <span>Configuration</span>
-            </div>
-
-          </p-accordion-header>
-
-          <p-accordion-content>
-
-            <div class="configuration-options">
-
-              <button
-                type="button"
-                class="configuration-link"
-                (click)="toggleThemeOptions()">
-
-                <i class="pi pi-palette"></i>
-                <span>Theming</span>
-
-                <i
-                  class="pi"
-                  [class.pi-chevron-down]="!showThemeOptions"
-                  [class.pi-chevron-up]="showThemeOptions">
-                </i>
-
-              </button>
-
-              @if (showThemeOptions) {
-
-                <div class="theme-panel">
-
-                  <div class="theme-colors">
-
-                    @for (color of themeColors; track color.name) {
-
-                      <button
-                        type="button"
-                        class="color-option"
-                        [class.color-selected]="selectedColor === color.value"
-                        [style.--swatch-color]="color.value"
-                        [title]="color.name"
-                        (click)="changeTheme(color.value)">
-
-                        <span class="color-circle"></span>
-
-                        <span class="color-name">
-                          {{ color.name }}
-                        </span>
-
-                        @if (selectedColor === color.value) {
-                          <i class="pi pi-check"></i>
-                        }
-
-                      </button>
+                      </div>
 
                     }
 
                   </div>
 
-                </div>
+                </p-sidebar-menu>
 
-              }
+              </p-sidebar-group-content>
 
-              <a
-                class="configuration-link"
-                routerLink="/web-configuration"
-                routerLinkActive="active-menu"
-                (click)="openWebConfiguration()">
+            </p-sidebar-group>
 
-                <i class="pi pi-globe"></i>
-                <span>Web Configuration</span>
+          }
 
-              </a>
+          @if (group.id === 'configuration') {
 
-            </div>
+            <p-sidebar-group>
 
-          </p-accordion-content>
+              <p-sidebar-group-label>
+                CONFIGURATION
+              </p-sidebar-group-label>
 
-        </p-accordion-panel>
+              <p-sidebar-group-content>
 
-      </p-accordion>
+                <p-accordion [multiple]="false">
 
-    </p-sidebar-group>
+                  <p-accordion-panel value="configuration">
+
+                    <p-accordion-header>
+                      <div class="configuration-heading">
+                        <i class="pi pi-cog"></i>
+                        <span>Configuration</span>
+                      </div>
+                    </p-accordion-header>
+
+                    <p-accordion-content>
+
+                      <div class="configuration-options">
+
+                        <!-- CONFIG ITEM DRAG LIST -->
+                        <div
+                          cdkDropList
+                          id="configList"
+                          cdkDropListLockAxis="y"
+                          (cdkDropListDropped)="dropConfigItem($event)">
+
+                          @for (item of configItems; track item.id) {
+
+                            <div class="item-drag-wrap" cdkDrag>
+
+                              @if (item.id === 'theming') {
+
+                                <button
+                                  type="button"
+                                  class="configuration-link"
+                                  (click)="toggleThemeOptions()">
+
+                                  <i [class]="item.icon"></i>
+                                  <span>{{ item.label }}</span>
+
+                                  <i
+                                    class="pi"
+                                    [class.pi-chevron-down]="!showThemeOptions"
+                                    [class.pi-chevron-up]="showThemeOptions">
+                                  </i>
+
+                                </button>
+
+                              }
+
+                              @if (item.id === 'web') {
+
+                                <a
+                                  class="configuration-link"
+                                  routerLink="/web-configuration"
+                                  routerLinkActive="active-menu"
+                                  (click)="openWebConfiguration()">
+
+                                  <i [class]="item.icon"></i>
+                                  <span>{{ item.label }}</span>
+
+                                </a>
+
+                              }
+
+                            </div>
+
+                            @if (item.id === 'theming' && showThemeOptions) {
+
+                              <div class="theme-panel">
+
+                                <div class="theme-colors">
+
+                                  @for (color of themeColors; track color.name) {
+
+                                    <button
+                                      type="button"
+                                      class="color-option"
+                                      [class.color-selected]="selectedColor === color.value"
+                                      [style.--swatch-color]="color.value"
+                                      [title]="color.name"
+                                      (click)="changeTheme(color.value)">
+
+                                      <span class="color-circle"></span>
+                                      <span class="color-name">{{ color.name }}</span>
+
+                                      @if (selectedColor === color.value) {
+                                        <i class="pi pi-check"></i>
+                                      }
+
+                                    </button>
+
+                                  }
+
+                                </div>
+
+                              </div>
+
+                            }
+
+                          }
+
+                        </div>
+
+                      </div>
+
+                    </p-accordion-content>
+
+                  </p-accordion-panel>
+
+                </p-accordion>
+
+              </p-sidebar-group-content>
+
+            </p-sidebar-group>
+
+          }
+
+        </div>
+
+      }
+
+    </div>
 
   </p-sidebar-menu>
 

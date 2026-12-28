@@ -1,78 +1,30 @@
-// import { Injectable } from '@angular/core';
-// import { BehaviorSubject, Subject } from 'rxjs';
-
-// type TabConfig= 'header' | 'sidebar';
-
-
-// @Injectable({ providedIn: 'root' })
-// export class WebConfigService {
-
-//   readonly MIN_SIDEBAR_WIDTH = 200;
-//   readonly MAX_SIDEBAR_WIDTH = 420;
-//   readonly DEFAULT_SIDEBAR_WIDTH = 260;
-
-//   private readonly STORAGE_KEY = 'app-sidebar-width';
-  
-//   private configTabSubject=new Subject<TabConfig>();
-//   readonly configtab$=this.configTabSubject.asObservable()
-
-//   openConfigTab(tab:TabConfig):void{
-//     this.configTabSubject.next(tab); 
-//   }
-
-
-//   private sidebarWidthSubject = new BehaviorSubject<number>(
-//     this.readSavedWidth()
-//   );
-
-//   readonly sidebarWidth$ = this.sidebarWidthSubject.asObservable();
-
-//   get sidebarWidth(): number {
-//     return this.sidebarWidthSubject.value;
-//   }
-
-//   setSidebarWidth(width: number): void {
-//     const clamped = Math.min(
-//       this.MAX_SIDEBAR_WIDTH,
-//       Math.max(this.MIN_SIDEBAR_WIDTH, Math.round(width))
-//     );
-
-//     this.sidebarWidthSubject.next(clamped);
-//     localStorage.setItem(this.STORAGE_KEY, String(clamped));
-//   }
-
-//   resetSidebarWidth(): void {
-//     this.setSidebarWidth(this.DEFAULT_SIDEBAR_WIDTH);
-//   }
-
-//   private readSavedWidth(): number {
-//     const saved = localStorage.getItem(this.STORAGE_KEY);
-
-//     if (!saved) {
-//       return this.DEFAULT_SIDEBAR_WIDTH;
-//     }
-
-//     const parsed = Number(saved);
-
-//     if (Number.isNaN(parsed)) {
-//       return this.DEFAULT_SIDEBAR_WIDTH;
-//     }
-
-//     return Math.min(
-//       this.MAX_SIDEBAR_WIDTH,
-//       Math.max(this.MIN_SIDEBAR_WIDTH, Math.round(parsed))
-//     );
-//   }
-// }
-
-
-
-
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Subject } from 'rxjs';
 
 export type ConfigTab = 'sidebar' | 'header';
-export type SidebarSectionId = 'web' | 'theming' | 'typography';
+export type SidebarSectionId = 'typography';
+export type WorkspaceId = 'users' | 'sass' | 'tourist';
+export type SidebarGroupId = 'workspace' | 'configuration';
+export type ConfigItemId = 'theming' | 'web';
+
+export interface ConfigItem {
+  id: ConfigItemId;
+  label: string;
+  icon: string;
+}
+
+
+export interface WorkspaceItem {
+  id: string;
+  label: string;
+  icon: string;
+  route: string;
+}
+
+export interface SidebarGroupOrder {
+  id: SidebarGroupId;
+  label: string;
+}
 
 export interface SidebarSection {
   id: SidebarSectionId;
@@ -81,10 +33,10 @@ export interface SidebarSection {
 }
 
 export interface TypographyConfig {
-  fontSize: number;   // px
-  fontColor: string;  // hex
+  fontSize: number;
+  fontColor: string;
   fontFamily: string;
-  bgColor: string;    // hex — sidebar background
+  bgColor: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -97,8 +49,12 @@ export class WebConfigService {
   private readonly STORAGE_KEY = 'app-sidebar-width';
   private readonly SECTIONS_KEY = 'app-sidebar-sections';
   private readonly TYPO_KEY = 'app-typography';
+  private readonly WORKSPACE_KEY = 'app-workspace-order';
+  private readonly GROUP_ORDER_KEY = 'app-sidebar-group-order';
+  private readonly CONFIG_KEY = 'app-config-order';
 
-  // ---- sidebar width ----
+
+
   private sidebarWidthSubject = new BehaviorSubject<number>(this.readSavedWidth());
   readonly sidebarWidth$ = this.sidebarWidthSubject.asObservable();
 
@@ -130,7 +86,6 @@ export class WebConfigService {
     );
   }
 
-  // ---- active configuration tab (sidebar/header) ----
   private configtabSubject = new Subject<ConfigTab>();
   readonly configtab$ = this.configtabSubject.asObservable();
 
@@ -138,11 +93,9 @@ export class WebConfigService {
     this.configtabSubject.next(tab);
   }
 
-  // ---- dynamic sidebar sections (reversed order: web before theming) ----
+
   private readonly DEFAULT_SECTIONS: SidebarSection[] = [
-    { id: 'web',        label: 'Web Configuration', icon: 'pi pi-globe'   },
-    { id: 'theming',    label: 'Theming',           icon: 'pi pi-palette' },
-    { id: 'typography', label: 'Typography',        icon: 'pi pi-font'    }
+    { id: 'typography', label: 'Typography', icon: 'pi pi-font' }
   ];
 
   private sectionsSubject = new BehaviorSubject<SidebarSection[]>(
@@ -190,7 +143,7 @@ export class WebConfigService {
     localStorage.setItem(this.SECTIONS_KEY, JSON.stringify(sections));
   }
 
-  // ---- typography + sidebar bg ----
+
   private typographySubject = new BehaviorSubject<TypographyConfig>(
     this.readSavedTypography()
   );
@@ -227,17 +180,153 @@ export class WebConfigService {
   applyTypography(cfg: TypographyConfig): void {
     const root = document.documentElement;
 
-    // Global app typography
     root.style.setProperty('--app-font-size', `${cfg.fontSize}px`);
     root.style.setProperty('--app-font-color', cfg.fontColor);
     root.style.setProperty('--app-font-family', cfg.fontFamily);
 
-    // Sidebar-specific vars (consumed by sidebar.css)
     root.style.setProperty('--sidebar-font-size', `${cfg.fontSize}px`);
     root.style.setProperty('--sidebar-font-color', cfg.fontColor);
     root.style.setProperty('--sidebar-font-family', cfg.fontFamily);
     root.style.setProperty('--sidebar-bg', cfg.bgColor);
   }
+
+  // workspace
+  private readonly DEFAULT_WORKSPACE: WorkspaceItem[] = [
+    { id: 'users', label: 'User Management', icon: 'pi pi-users', route: '/users' },
+    { id: 'sass', label: 'Saas', icon: 'pi pi-paletee', route: '/sass' },
+    { id: 'tourist', label: 'Tutorial', icon: 'pi pi-map', route: '/tourist' },
+  ]
+
+  private workspaceSubject = new BehaviorSubject<WorkspaceItem[]>((this.readSavedWorkspace()));
+  readonly workspace$ = this.workspaceSubject.asObservable();
+  get workspace(): WorkspaceItem[] {
+    return this.workspaceSubject.value;
+  }
+
+  private readSavedWorkspace(): WorkspaceItem[] {
+    const saved = localStorage.getItem(this.WORKSPACE_KEY);
+
+    if (!saved) {
+      return [...this.DEFAULT_WORKSPACE];
+    }
+
+    try {
+      const parsed = JSON.parse(saved) as WorkspaceItem[];
+      if (!Array.isArray(parsed)) return [...this.DEFAULT_WORKSPACE];
+      const ordered = parsed.filter(p =>
+        this.DEFAULT_WORKSPACE.some(d => d.id === p.id)
+      );
+      const missing = this.DEFAULT_WORKSPACE.filter(
+        d => !ordered.some(o => o.id === d.id)
+      );
+      return [...ordered, ...missing];
+    } catch (error) {
+      return [...this.DEFAULT_WORKSPACE];
+    }
+  }
+
+  moveWorkspace(index: number, direction: -1 | 1): void {
+    const list = [...this.workspace];
+    const target = index + direction;
+
+    if (target < 0 || target >= list.length) return;
+    [list[index], list[target]] = [list[target], list[index]];
+    this.workspaceSubject.next(list);
+    localStorage.setItem(this.WORKSPACE_KEY, JSON.stringify(list));
+  }
+
+  setWorkspaceOrder(list: WorkspaceItem[]): void {
+  this.workspaceSubject.next(list);
+  localStorage.setItem(this.WORKSPACE_KEY, JSON.stringify(list));
+}
+
+  // sidebar
+  private readonly DEFAULT_GROUPS: SidebarGroupOrder[] = [
+    { id: 'workspace', label: 'Workspace' },
+    { id: 'configuration', label: 'Configuration' }
+  ];
+
+  private groupOrderSubject = new BehaviorSubject<SidebarGroupOrder[]>(this.readSavedGroups());
+  readonly groupOrder$ = this.groupOrderSubject.asObservable();
+  get groupOrder(): SidebarGroupOrder[] {
+    return this.groupOrderSubject.value;
+  }
+
+  private readSavedGroups(): SidebarGroupOrder[] {
+    const saved = localStorage.getItem(this.GROUP_ORDER_KEY);
+    if (!saved) return [...this.DEFAULT_GROUPS];
+    try {
+      const parsed = JSON.parse(saved) as SidebarGroupOrder[];
+      if (!Array.isArray(parsed)) {
+        return [...this.DEFAULT_GROUPS];
+      }
+
+      const ordered = parsed.filter(o => this.DEFAULT_GROUPS.some(k => k.id == o.id));
+      const missing = this.DEFAULT_GROUPS.filter(m => !ordered.some(k => k.id == m.id));
+      return [...ordered, ...missing];
+    } catch (error) {
+      return [...this.DEFAULT_GROUPS]
+    }
+  }
+
+  moveGroups(index: number, direction: -1 | 1): void {
+    const list = [...this.groupOrder];
+    const targeet = index + direction;
+    if (targeet < 0 || targeet > list.length) return;
+    [list[index], list[targeet]] = [list[targeet], list[index]];
+    this.groupOrderSubject.next(list);
+    localStorage.setItem(this.GROUP_ORDER_KEY, JSON.stringify(list));
+  }
+
+  setGroupOrder(list: SidebarGroupOrder[]): void {
+  this.groupOrderSubject.next(list);
+  localStorage.setItem(this.GROUP_ORDER_KEY, JSON.stringify(list));
+}
+
+  // configuration
+  private readonly DEFAULT_CONFIGURATION: ConfigItem[] = [
+    { id: 'theming', label: 'Theming', icon: 'pi pi-palette' },
+    { id: 'web', label: 'Web Configuration', icon: 'pi pi-globe' },
+  ]
+
+  private configItemSubject = new BehaviorSubject<ConfigItem[]>(this.readSavedConfigItems());
+  readonly configItem$ = this.configItemSubject.asObservable();
+
+  get configItem(): ConfigItem[] {
+    return this.configItemSubject.value;
+  }
+
+  readSavedConfigItems(): ConfigItem[] {
+    const saved = localStorage.getItem(this.CONFIG_KEY);
+    if (!saved) return [...this.DEFAULT_CONFIGURATION];
+    try {
+      const parsed = JSON.parse(saved) as ConfigItem[];
+      if (!Array.isArray(parsed)) {
+        return [...this.DEFAULT_CONFIGURATION];
+      }
+      const ordered = parsed.filter(p =>
+        this.DEFAULT_CONFIGURATION.some(d => d.id === p.id)
+      );
+      const missing=this.DEFAULT_CONFIGURATION.filter(k=>!ordered.some(n=>n.id==k.id));
+      return [...ordered,...missing];
+    } catch (error) {
+      return [...this.DEFAULT_CONFIGURATION];
+    }
+  }
+
+  moveConfig(index:number,direction:-1|1):void{
+    const list=[...this.configItem];
+    const target=index+direction;
+    if(target<0||target>list.length) return;
+    [list[index],list[target]]=[list[target],list[index]];
+    this.configItemSubject.next(list);
+    localStorage.setItem(this.CONFIG_KEY,JSON.stringify(list))
+  }
+
+  setConfigItemOrder(list: ConfigItem[]): void {
+  this.configItemSubject.next(list);
+  localStorage.setItem(this.CONFIG_KEY, JSON.stringify(list));
+}
 
   constructor() {
     this.applyTypography(this.typography);

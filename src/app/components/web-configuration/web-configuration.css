@@ -173,7 +173,7 @@
   line-height: 1.6;
 }
 
-/* Slider */
+
 
 .config-slider {
   -webkit-appearance: none;
@@ -234,11 +234,10 @@
 .config-scale {
   display: flex;
   justify-content: space-between;
-  color: var(--text-color-secondary);
+  color: var(--p-primary-color);
   font-size: 11px;
 }
 
-/* Color + select inputs */
 
 .config-color {
   width: 56px;
@@ -262,7 +261,6 @@
   cursor: pointer;
 }
 
-/* Theme swatches */
 
 .theme-swatches {
   display: grid;

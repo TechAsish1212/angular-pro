@@ -6,9 +6,7 @@ import {
   OnInit,
   HostListener,
   EventEmitter,
-  Output,
-  OnChanges,
-  SimpleChanges
+  Output
 } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
@@ -20,31 +18,40 @@ import { DrawerModule } from 'primeng/drawer';
 
 import { SidebarSide } from 'primeng/types/sidebar';
 
+import {
+  CdkDragDrop,
+  DragDropModule,
+  moveItemInArray
+} from '@angular/cdk/drag-drop';
+
 import { Subject, takeUntil } from 'rxjs';
 
-import { WebConfigService } from '../../service/wb-config';
+import {
+  WebConfigService,
+  WorkspaceItem,
+  SidebarGroupOrder,
+  ConfigItem
+} from '../../service/wb-config';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-
   imports: [
     CommonModule,
     RouterModule,
     SidebarModule,
     AccordionModule,
-    DrawerModule
+    DrawerModule,
+    DragDropModule
   ],
-
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.css'
 })
-export class Sidebar implements OnInit, OnDestroy, OnChanges {
+export class Sidebar implements OnInit, OnDestroy {
 
   @Input() side: SidebarSide = 'left';
   @Input() mobileOpen = false;
   @Output() mobileOpenChange = new EventEmitter<boolean>();
-
 
   private wbConfig = inject(WebConfigService);
   private destroy$ = new Subject<void>();
@@ -55,17 +62,21 @@ export class Sidebar implements OnInit, OnDestroy, OnChanges {
 
   isMobile = window.innerWidth <= 768;
 
+  workspace: WorkspaceItem[] = [];
+  groupOrder: SidebarGroupOrder[] = [];
+  configItems: ConfigItem[] = [];
+
   themeColors = [
     { name: 'Emerald', value: '#10b981' },
-    { name: 'Blue', value: '#3b82f6' },
-    { name: 'Violet', value: '#8b5cf6' },
-    { name: 'Rose', value: '#f43f5e' },
-    { name: 'Orange', value: '#f97316' },
-    { name: 'Amber', value: '#eab308' },
-    { name: 'Cyan', value: '#06b6d4' },
-    { name: 'Teal', value: '#14b8a6' },
-    { name: 'Indigo', value: '#6366f1' },
-    { name: 'Pink', value: '#ec4899' }
+    { name: 'Blue',    value: '#3b82f6' },
+    { name: 'Violet',  value: '#8b5cf6' },
+    { name: 'Rose',    value: '#f43f5e' },
+    { name: 'Orange',  value: '#f97316' },
+    { name: 'Amber',   value: '#eab308' },
+    { name: 'Cyan',    value: '#06b6d4' },
+    { name: 'Teal',    value: '#14b8a6' },
+    { name: 'Indigo',  value: '#6366f1' },
+    { name: 'Pink',    value: '#ec4899' }
   ];
 
   constructor() {
@@ -74,20 +85,34 @@ export class Sidebar implements OnInit, OnDestroy, OnChanges {
       this.selectedColor = savedColor;
     }
     this.applyTheme(this.selectedColor);
-    console.log("color:: ",savedColor)
   }
 
   ngOnInit(): void {
+
     this.wbConfig.sidebarWidth$
       .pipe(takeUntil(this.destroy$))
       .subscribe(width => {
         this.sidebarWidth = width;
       });
-  }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['mobileOpen']) {
-    }
+    this.wbConfig.workspace$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(list => {
+        this.workspace = list;
+      });
+
+    this.wbConfig.groupOrder$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(list => {
+        this.groupOrder = list;
+      });
+
+    this.wbConfig.configItem$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(list => {
+        this.configItems = list;
+      });
+
   }
 
   ngOnDestroy(): void {
@@ -103,11 +128,9 @@ export class Sidebar implements OnInit, OnDestroy, OnChanges {
     }
   }
 
-
   onDrawerVisibleChange(visible: boolean): void {
     this.setMobileOpen(visible);
   }
-
 
   closeMobileSidebar(): void {
     if (this.isMobile) {
@@ -126,8 +149,6 @@ export class Sidebar implements OnInit, OnDestroy, OnChanges {
     this.closeMobileSidebar();
   }
 
-
-
   toggleThemeOptions(): void {
     this.showThemeOptions = !this.showThemeOptions;
   }
@@ -136,6 +157,26 @@ export class Sidebar implements OnInit, OnDestroy, OnChanges {
     this.selectedColor = color;
     localStorage.setItem('app-color', color);
     this.applyTheme(color);
+  }
+
+  // ---- Drag & drop handlers ----
+
+  dropWorkspace(event: CdkDragDrop<WorkspaceItem[]>): void {
+    const list = [...this.workspace];
+    moveItemInArray(list, event.previousIndex, event.currentIndex);
+    this.wbConfig.setWorkspaceOrder(list);
+  }
+
+  dropGroup(event: CdkDragDrop<SidebarGroupOrder[]>): void {
+    const list = [...this.groupOrder];
+    moveItemInArray(list, event.previousIndex, event.currentIndex);
+    this.wbConfig.setGroupOrder(list);
+  }
+
+  dropConfigItem(event: CdkDragDrop<ConfigItem[]>): void {
+    const list = [...this.configItems];
+    moveItemInArray(list, event.previousIndex, event.currentIndex);
+    this.wbConfig.setConfigItemOrder(list);
   }
 
   private applyTheme(color: string): void {

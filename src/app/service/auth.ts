@@ -26,6 +26,7 @@ export class Auth  {
             }
             this.token.set(token);
             return true;
+            
         }
         return false;
     }
