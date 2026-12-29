@@ -137,69 +137,157 @@
 
     @case ('header') {
 
-    <div class="configuration-panel">
+  <div class="configuration-panel">
 
-      <div class="panel-header">
-        <h2>Header Configuration</h2>
-      </div>
-
-
-      <div class="config-card">
-        <div class="config-card-header">
-          <span class="config-card-title">
-            <i class="pi pi-arrows-v"></i>
-            Height
-          </span>
-        </div>
-
-        <div class="config-field">
-
-          <div class="config-field-header">
-            <label for="headerHeight">Height</label>
-            <span class="config-value">{{ header.height }}px</span>
-          </div>
-
-          <input id="headerHeight" type="range" class="config-slider" min="48" max="96" step="2" [value]="header.height"
-            (input)="onHeaderHeightInput($event)" />
-
-          <div class="config-scale">
-            <span>48px</span>
-            <span>96px</span>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="config-card">
-        <div class="config-card-header">
-          <span class="config-card-title">
-            <i class="pi pi-palette"></i>
-            Colors
-          </span>
-        </div>
-
-        <div class="config-field">
-
-          <div class="config-field-header">
-            <label for="headerBg">Background</label>
-            <span class="config-value">{{ header.bgColor }}</span>
-          </div>
-          <input id="headerBg" type="color" class="config-color" [value]="header.bgColor"
-            (input)="onHeaderBgInput($event)" />
-
-          <div class="config-field-header">
-            <label for="headerText">Text Color</label>
-            <span class="config-value">{{ header.textColor }}</span>
-          </div>
-          <input id="headerText" type="color" class="config-color" [value]="header.textColor"
-            (input)="onHeaderTextInput($event)" />
-
-        </div>
-      </div>
-
+    <div class="panel-header">
+      <h2>Header Configuration</h2>
     </div>
 
-    }
+
+    <div class="config-card">
+      <div class="config-card-header">
+        <span class="config-card-title">
+          <i class="pi pi-tag"></i>
+          Brand
+        </span>
+      </div>
+
+      <div class="config-field">
+        <div class="config-field-header">
+          <label for="headerTitle">Company Title</label>
+        </div>
+
+        <input
+          id="headerTitle"
+          type="text"
+          class="config-input"
+          [value]="header.title"
+          (input)="onHeaderTitleInput($event)"
+          placeholder="NuEdge Corporate"
+        />
+      </div>
+    </div>
+
+
+    <div class="config-card">
+      <div class="config-card-header">
+        <span class="config-card-title">
+          <i class="pi pi-arrows-v"></i>
+          Height
+        </span>
+      </div>
+
+      <div class="config-field">
+        <div class="config-field-header">
+          <label for="headerHeight">Height</label>
+          <span class="config-value">{{ header.height }}px</span>
+        </div>
+
+        <input
+          id="headerHeight"
+          type="range"
+          class="config-slider"
+          min="48" max="96" step="2"
+          [value]="header.height"
+          (input)="onHeaderHeightInput($event)"
+        />
+
+        <div class="config-scale">
+          <span>48px</span>
+          <span>96px</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Colors -->
+    <div class="config-card">
+      <div class="config-card-header">
+        <span class="config-card-title">
+          <i class="pi pi-palette"></i>
+          Colors
+        </span>
+      </div>
+
+      <div class="config-field">
+        <div class="config-field-header">
+          <label for="headerBg">Background</label>
+          <span class="config-value">{{ header.bgColor }}</span>
+        </div>
+        <input
+          id="headerBg"
+          type="color"
+          class="config-color"
+          [value]="header.bgColor"
+          (input)="onHeaderBgInput($event)"
+        />
+
+        <div class="config-field-header">
+          <label for="headerText">Text Color</label>
+          <span class="config-value">{{ header.textColor }}</span>
+        </div>
+        <input
+          id="headerText"
+          type="color"
+          class="config-color"
+          [value]="header.textColor"
+          (input)="onHeaderTextInput($event)"
+        />
+      </div>
+    </div>
+
+    <!-- Elements / visibility toggles -->
+    <div class="config-card">
+      <div class="config-card-header">
+        <span class="config-card-title">
+          <i class="pi pi-list"></i>
+          Elements
+        </span>
+      </div>
+
+      <div class="config-field">
+
+        <div class="config-field-header">
+          <label>Show Theme Toggle</label>
+          <input
+            type="checkbox"
+            [checked]="header.showThemeToggle"
+            (change)="onHeaderToggle('showThemeToggle', $event)"
+          />
+        </div>
+
+        <div class="config-field-header">
+          <label>Show Login / Logout</label>
+          <input
+            type="checkbox"
+            [checked]="header.showLoginButton"
+            (change)="onHeaderToggle('showLoginButton', $event)"
+          />
+        </div>
+
+        <div class="config-field-header">
+          <label>Show Sidebar Position Toggle</label>
+          <input
+            type="checkbox"
+            [checked]="header.showSidebarPosition"
+            (change)="onHeaderToggle('showSidebarPosition', $event)"
+          />
+        </div>
+
+        <div class="config-field-header">
+          <label>Sticky Header</label>
+          <input
+            type="checkbox"
+            [checked]="header.sticky"
+            (change)="onHeaderToggle('sticky', $event)"
+          />
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+}
 
     }
 

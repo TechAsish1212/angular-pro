@@ -7,15 +7,15 @@ export type WorkspaceId = 'users' | 'sass' | 'tourist';
 export type SidebarGroupId = 'workspace' | 'configuration';
 export type ConfigItemId = 'theming' | 'web';
 
-export interface HeaderConfig{
-  title:string;
-  showLoginButton:boolean;
-  showThemeToggle:boolean;
-  showSidebarPosition:boolean;
-  height:number;
-  bgColor:string;
-  textColor:string;
-  sticky:boolean;
+export interface HeaderConfig {
+  title: string;
+  showLoginButton: boolean;
+  showThemeToggle: boolean;
+  showSidebarPosition: boolean;
+  height: number;
+  bgColor: string;
+  textColor: string;
+  sticky: boolean;
 }
 
 export interface ConfigItem {
@@ -23,7 +23,6 @@ export interface ConfigItem {
   label: string;
   icon: string;
 }
-
 
 export interface WorkspaceItem {
   id: string;
@@ -63,51 +62,61 @@ export class WebConfigService {
   private readonly WORKSPACE_KEY = 'app-workspace-order';
   private readonly GROUP_ORDER_KEY = 'app-sidebar-group-order';
   private readonly CONFIG_KEY = 'app-config-order';
+  private readonly HEADER_KEY = 'app-header-config';
 
-  private readonly HEADER_KEY='app-header-config';
 
-  private headerSubject=new BehaviorSubject<HeaderConfig>(this.readSavedHeader());
-  readonly header$ =this.headerSubject.asObservable();
+  private headerSubject = new BehaviorSubject<HeaderConfig>(this.readSavedHeader());
+  readonly header$ = this.headerSubject.asObservable();
 
-  get header():HeaderConfig{
+  get header(): HeaderConfig {
     return this.headerSubject.value;
   }
-  
-  setHeader(patch:Partial<HeaderConfig>):void{
-    const nxt:HeaderConfig={...this.header,...patch};
+
+  setHeader(patch: Partial<HeaderConfig>): void {
+    const nxt: HeaderConfig = { ...this.header, ...patch };
     this.headerSubject.next(nxt);
-    localStorage.setItem(this.HEADER_KEY,JSON.stringify(nxt));
+    localStorage.setItem(this.HEADER_KEY, JSON.stringify(nxt));
     this.applyHeader(nxt);
   }
 
-  private readSavedHeader():HeaderConfig{
+  private readSavedHeader(): HeaderConfig {
+    const defaults: HeaderConfig = {
+      title: 'NuEdge Corporate',
+      showLoginButton: true,
+      showThemeToggle: true,
+      showSidebarPosition: true,
+      height: 64,
+      bgColor: '#ffffff',
+      textColor: '#111827',  
+      sticky: true
+    };
 
-    const defaults:HeaderConfig={
-      title:'NuEdge Corporate',
-      showLoginButton:true,
-      showThemeToggle:true,
-      showSidebarPosition:true,
-      height:64,
-      bgColor:'#ffffff',
-      textColor:'111827',
-      sticky:true,
-    }
+    const saved = localStorage.getItem(this.HEADER_KEY);
+    if (!saved) return defaults;
 
-    const saved=localStorage.getItem(this.HEADER_KEY);
-    if(!saved) return defaults; 
     try {
-      const parsed=JSON.parse(saved) as Partial<HeaderConfig>;
-      return {...defaults,...parsed}
-    } catch (error) {
+      const parsed = JSON.parse(saved) as Partial<HeaderConfig>;
+
+      const merged: HeaderConfig = { ...defaults, ...parsed };
+
+      if (typeof merged.textColor === 'string' && !merged.textColor.startsWith('#')) {
+        merged.textColor = `#${merged.textColor.replace(/^#/, '')}`;
+      }
+      if (typeof merged.bgColor === 'string' && !merged.bgColor.startsWith('#')) {
+        merged.bgColor = `#${merged.bgColor.replace(/^#/, '')}`;
+      }
+
+      return merged;
+    } catch {
       return defaults;
     }
   }
 
-  applyHeader(cfg:HeaderConfig):void{
-    const root=document.documentElement;
-    root.style.setProperty('--header-height',`${cfg.height}px`);
-    root.style.setProperty('--header-bg',cfg.bgColor);
-    root.style.setProperty('--header-text-color',cfg.textColor);
+  applyHeader(cfg: HeaderConfig): void {
+    const root = document.documentElement;
+    root.style.setProperty('--header-height', `${cfg.height}px`);
+    root.style.setProperty('--header-bg', cfg.bgColor);
+    root.style.setProperty('--header-text-color', cfg.textColor);
   }
 
 
@@ -142,6 +151,7 @@ export class WebConfigService {
     );
   }
 
+
   private configtabSubject = new Subject<ConfigTab>();
   readonly configtab$ = this.configtabSubject.asObservable();
 
@@ -154,9 +164,7 @@ export class WebConfigService {
     { id: 'typography', label: 'Typography', icon: 'pi pi-font' }
   ];
 
-  private sectionsSubject = new BehaviorSubject<SidebarSection[]>(
-    this.readSavedSections()
-  );
+  private sectionsSubject = new BehaviorSubject<SidebarSection[]>(this.readSavedSections());
   readonly sections$ = this.sectionsSubject.asObservable();
 
   get sections(): SidebarSection[] {
@@ -187,9 +195,7 @@ export class WebConfigService {
     try {
       const parsed = JSON.parse(saved) as SidebarSection[];
       if (!Array.isArray(parsed)) return [...this.DEFAULT_SECTIONS];
-      return parsed.filter(s =>
-        this.DEFAULT_SECTIONS.some(d => d.id === s.id)
-      );
+      return parsed.filter(s => this.DEFAULT_SECTIONS.some(d => d.id === s.id));
     } catch {
       return [...this.DEFAULT_SECTIONS];
     }
@@ -200,9 +206,7 @@ export class WebConfigService {
   }
 
 
-  private typographySubject = new BehaviorSubject<TypographyConfig>(
-    this.readSavedTypography()
-  );
+  private typographySubject = new BehaviorSubject<TypographyConfig>(this.readSavedTypography());
   readonly typography$ = this.typographySubject.asObservable();
 
   get typography(): TypographyConfig {
@@ -235,48 +239,39 @@ export class WebConfigService {
 
   applyTypography(cfg: TypographyConfig): void {
     const root = document.documentElement;
-
     root.style.setProperty('--app-font-size', `${cfg.fontSize}px`);
     root.style.setProperty('--app-font-color', cfg.fontColor);
     root.style.setProperty('--app-font-family', cfg.fontFamily);
-
     root.style.setProperty('--sidebar-font-size', `${cfg.fontSize}px`);
     root.style.setProperty('--sidebar-font-color', cfg.fontColor);
     root.style.setProperty('--sidebar-font-family', cfg.fontFamily);
     root.style.setProperty('--sidebar-bg', cfg.bgColor);
   }
 
-  // workspace
-  private readonly DEFAULT_WORKSPACE: WorkspaceItem[] = [
-    { id: 'users', label: 'User Management', icon: 'pi pi-users', route: '/users' },
-    { id: 'sass', label: 'Saas', icon: 'pi pi-paletee', route: '/sass' },
-    { id: 'tourist', label: 'Tutorial', icon: 'pi pi-map', route: '/tourist' },
-  ]
 
-  private workspaceSubject = new BehaviorSubject<WorkspaceItem[]>((this.readSavedWorkspace()));
+  private readonly DEFAULT_WORKSPACE: WorkspaceItem[] = [
+    { id: 'users',   label: 'User Management', icon: 'pi pi-users',   route: '/users'   },
+    { id: 'sass',    label: 'Saas',            icon: 'pi pi-palette', route: '/sass'    },
+    { id: 'tourist', label: 'Tutorial',        icon: 'pi pi-map',     route: '/tourist' }
+  ];
+
+  private workspaceSubject = new BehaviorSubject<WorkspaceItem[]>(this.readSavedWorkspace());
   readonly workspace$ = this.workspaceSubject.asObservable();
+
   get workspace(): WorkspaceItem[] {
     return this.workspaceSubject.value;
   }
 
   private readSavedWorkspace(): WorkspaceItem[] {
     const saved = localStorage.getItem(this.WORKSPACE_KEY);
-
-    if (!saved) {
-      return [...this.DEFAULT_WORKSPACE];
-    }
-
+    if (!saved) return [...this.DEFAULT_WORKSPACE];
     try {
       const parsed = JSON.parse(saved) as WorkspaceItem[];
       if (!Array.isArray(parsed)) return [...this.DEFAULT_WORKSPACE];
-      const ordered = parsed.filter(p =>
-        this.DEFAULT_WORKSPACE.some(d => d.id === p.id)
-      );
-      const missing = this.DEFAULT_WORKSPACE.filter(
-        d => !ordered.some(o => o.id === d.id)
-      );
+      const ordered = parsed.filter(p => this.DEFAULT_WORKSPACE.some(d => d.id === p.id));
+      const missing = this.DEFAULT_WORKSPACE.filter(d => !ordered.some(o => o.id === d.id));
       return [...ordered, ...missing];
-    } catch (error) {
+    } catch {
       return [...this.DEFAULT_WORKSPACE];
     }
   }
@@ -284,7 +279,6 @@ export class WebConfigService {
   moveWorkspace(index: number, direction: -1 | 1): void {
     const list = [...this.workspace];
     const target = index + direction;
-
     if (target < 0 || target >= list.length) return;
     [list[index], list[target]] = [list[target], list[index]];
     this.workspaceSubject.next(list);
@@ -292,18 +286,19 @@ export class WebConfigService {
   }
 
   setWorkspaceOrder(list: WorkspaceItem[]): void {
-  this.workspaceSubject.next(list);
-  localStorage.setItem(this.WORKSPACE_KEY, JSON.stringify(list));
-}
+    this.workspaceSubject.next(list);
+    localStorage.setItem(this.WORKSPACE_KEY, JSON.stringify(list));
+  }
 
-  // sidebar
+
   private readonly DEFAULT_GROUPS: SidebarGroupOrder[] = [
-    { id: 'workspace', label: 'Workspace' },
+    { id: 'workspace',     label: 'Workspace'     },
     { id: 'configuration', label: 'Configuration' }
   ];
 
   private groupOrderSubject = new BehaviorSubject<SidebarGroupOrder[]>(this.readSavedGroups());
   readonly groupOrder$ = this.groupOrderSubject.asObservable();
+
   get groupOrder(): SidebarGroupOrder[] {
     return this.groupOrderSubject.value;
   }
@@ -313,37 +308,33 @@ export class WebConfigService {
     if (!saved) return [...this.DEFAULT_GROUPS];
     try {
       const parsed = JSON.parse(saved) as SidebarGroupOrder[];
-      if (!Array.isArray(parsed)) {
-        return [...this.DEFAULT_GROUPS];
-      }
-
-      const ordered = parsed.filter(o => this.DEFAULT_GROUPS.some(k => k.id == o.id));
-      const missing = this.DEFAULT_GROUPS.filter(m => !ordered.some(k => k.id == m.id));
+      if (!Array.isArray(parsed)) return [...this.DEFAULT_GROUPS];
+      const ordered = parsed.filter(o => this.DEFAULT_GROUPS.some(k => k.id === o.id));
+      const missing = this.DEFAULT_GROUPS.filter(m => !ordered.some(k => k.id === m.id));
       return [...ordered, ...missing];
-    } catch (error) {
-      return [...this.DEFAULT_GROUPS]
+    } catch {
+      return [...this.DEFAULT_GROUPS];
     }
   }
 
   moveGroups(index: number, direction: -1 | 1): void {
     const list = [...this.groupOrder];
-    const targeet = index + direction;
-    if (targeet < 0 || targeet > list.length) return;
-    [list[index], list[targeet]] = [list[targeet], list[index]];
+    const target = index + direction;
+    if (target < 0 || target >= list.length) return;
+    [list[index], list[target]] = [list[target], list[index]];
     this.groupOrderSubject.next(list);
     localStorage.setItem(this.GROUP_ORDER_KEY, JSON.stringify(list));
   }
 
   setGroupOrder(list: SidebarGroupOrder[]): void {
-  this.groupOrderSubject.next(list);
-  localStorage.setItem(this.GROUP_ORDER_KEY, JSON.stringify(list));
-}
+    this.groupOrderSubject.next(list);
+    localStorage.setItem(this.GROUP_ORDER_KEY, JSON.stringify(list));
+  }
 
-  // configuration
   private readonly DEFAULT_CONFIGURATION: ConfigItem[] = [
-    { id: 'theming', label: 'Theming', icon: 'pi pi-palette' },
-    { id: 'web', label: 'Web Configuration', icon: 'pi pi-globe' },
-  ]
+    { id: 'theming', label: 'Theming',           icon: 'pi pi-palette' },
+    { id: 'web',     label: 'Web Configuration', icon: 'pi pi-globe'   }
+  ];
 
   private configItemSubject = new BehaviorSubject<ConfigItem[]>(this.readSavedConfigItems());
   readonly configItem$ = this.configItemSubject.asObservable();
@@ -357,34 +348,31 @@ export class WebConfigService {
     if (!saved) return [...this.DEFAULT_CONFIGURATION];
     try {
       const parsed = JSON.parse(saved) as ConfigItem[];
-      if (!Array.isArray(parsed)) {
-        return [...this.DEFAULT_CONFIGURATION];
-      }
-      const ordered = parsed.filter(p =>
-        this.DEFAULT_CONFIGURATION.some(d => d.id === p.id)
-      );
-      const missing=this.DEFAULT_CONFIGURATION.filter(k=>!ordered.some(n=>n.id==k.id));
-      return [...ordered,...missing];
-    } catch (error) {
+      if (!Array.isArray(parsed)) return [...this.DEFAULT_CONFIGURATION];
+      const ordered = parsed.filter(p => this.DEFAULT_CONFIGURATION.some(d => d.id === p.id));
+      const missing = this.DEFAULT_CONFIGURATION.filter(k => !ordered.some(n => n.id === k.id));
+      return [...ordered, ...missing];
+    } catch {
       return [...this.DEFAULT_CONFIGURATION];
     }
   }
 
-  moveConfig(index:number,direction:-1|1):void{
-    const list=[...this.configItem];
-    const target=index+direction;
-    if(target<0||target>list.length) return;
-    [list[index],list[target]]=[list[target],list[index]];
+  moveConfig(index: number, direction: -1 | 1): void {
+    const list = [...this.configItem];
+    const target = index + direction;
+    if (target < 0 || target >= list.length) return;
+    [list[index], list[target]] = [list[target], list[index]];
     this.configItemSubject.next(list);
-    localStorage.setItem(this.CONFIG_KEY,JSON.stringify(list))
+    localStorage.setItem(this.CONFIG_KEY, JSON.stringify(list));
   }
 
   setConfigItemOrder(list: ConfigItem[]): void {
-  this.configItemSubject.next(list);
-  localStorage.setItem(this.CONFIG_KEY, JSON.stringify(list));
-}
+    this.configItemSubject.next(list);
+    localStorage.setItem(this.CONFIG_KEY, JSON.stringify(list));
+  }
 
   constructor() {
     this.applyTypography(this.typography);
+    this.applyHeader(this.header);
   }
 }
